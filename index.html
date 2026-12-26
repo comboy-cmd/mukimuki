@@ -1,0 +1,2788 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>無機カラー・ラボ | ALCHEMIST COLOR RUSH</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+JP:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #090e1a;
+      --bg-card: rgba(18, 26, 46, 0.84);
+      --border-soft: rgba(148, 163, 184, 0.16);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: radial-gradient(circle at 18% 12%, #172554 0%, #0b1120 45%, #070b14 100%);
+      color: #f1f5f9;
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      padding-top: var(--safe-top);
+      padding-bottom: calc(68px + var(--safe-bottom));
+    }
+
+    .glass {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(9, 14, 26, 0.94);
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding-bottom: var(--safe-bottom);
+    }
+
+    .chem-formula sub, .chem-formula sup {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+    }
+    .chem-formula sup { top: -0.45em; }
+    .chem-formula sub { bottom: -0.22em; }
+
+    .choice-btn {
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .choice-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .fever-glow {
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.32), inset 0 0 20px rgba(168, 85, 247, 0.22);
+      border-color: rgba(250, 204, 21, 0.65) !important;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-shake {
+      animation: shakeX 0.34s ease;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.22s ease-out;
+    }
+
+    input, textarea, select {
+      font-size: 16px;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 glass border-b border-slate-700/40">
+      <div class="max-w-3xl mx-auto px-3.5 h-14 flex items-center justify-between gap-2">
+        <button id="brandBtn" type="button" class="flex items-center gap-2 text-left focus:outline-none">
+          <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-cyan-500/20 shrink-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/>
+              <path d="M8.5 2h7"/>
+              <path d="M7 16h10"/>
+            </svg>
+          </span>
+          <div class="leading-tight">
+            <div class="font-extrabold text-sm sm:text-base tracking-tight text-white">無機カラー・ラボ</div>
+            <div class="text-[10px] font-bold tracking-wider text-cyan-300/80 uppercase">Alchemist Color Rush</div>
+          </div>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <div id="headerMasteryPill" class="px-2.5 py-1 rounded-full bg-slate-800/90 border border-slate-700/70 text-xs font-bold text-slate-200 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="headerMasteryText">習得 0/81</span>
+          </div>
+          <button id="muteBtn" type="button" aria-label="サウンド切替" class="w-9 h-9 rounded-xl bg-slate-800/90 border border-slate-700/70 flex items-center justify-center text-slate-200 hover:bg-slate-700/80 transition">
+            <svg id="soundOnIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+            <svg id="soundOffIcon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <line x1="23" y1="9" x2="17" y2="15"/>
+              <line x1="17" y1="9" x2="23" y2="15"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-3xl w-full mx-auto px-3.5 py-4">
+      <!-- VIEW 1: PLAY HUB -->
+      <section id="viewHub" class="space-y-4 animate-pop">
+        <!-- Resume Suspended Session Banner -->
+        <div id="resumeBanner" class="hidden glass rounded-2xl p-3.5 border-amber-400/50 bg-amber-500/10 flex flex-wrap items-center justify-between gap-2.5 animate-pop">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-base shrink-0">⏸</span>
+            <div class="min-w-0">
+              <div class="text-xs font-black text-amber-300">中断中のセッションがあります</div>
+              <div id="resumeBannerDesc" class="text-xs text-slate-200 truncate"></div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="discardResumeBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-xs font-bold text-slate-300 transition">
+              破棄
+            </button>
+            <button id="resumeSessionBtn" type="button" class="px-4 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black shadow-lg transition">
+              ▶ 再開する
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Lab Banner -->
+        <div class="glass rounded-2xl p-4 sm:p-5 relative overflow-hidden">
+          <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-cyan-500/15 blur-2xl pointer-events-none"></div>
+          <div class="absolute -left-8 -bottom-8 w-36 h-36 rounded-full bg-fuchsia-500/15 blur-2xl pointer-events-none"></div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 relative z-10">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-400/25 mb-2">
+                全81物質・科学大完全対応版
+              </span>
+              <h1 class="text-xl sm:text-2xl font-black text-white tracking-tight">炎・沈殿・錯イオンを体感で完全暗記</h1>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1">連続正解でコンボ＆FEVER発動！ミスした物質は自動で弱点リストに記録されます。</p>
+            </div>
+            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-1 bg-slate-900/70 border border-slate-700/60 rounded-xl px-3.5 py-2.5 shrink-0">
+              <div class="text-[11px] font-bold text-slate-400">BEST SCORE</div>
+              <div id="hubBestScore" class="text-xl sm:text-2xl font-black text-amber-400 tabular-nums">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings Bar: Category & Question Direction -->
+        <div class="glass rounded-2xl p-3.5 space-y-3">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">出題範囲</div>
+            <div id="hubCategoryChips" class="flex flex-wrap gap-1.5">
+              <button type="button" data-cat="all" class="cat-chip px-3 py-1.5 rounded-xl text-xs font-bold border transition">全分野 (81)</button>
+              <button type="button" data-cat="titech" class="cat-chip px-3 py-1.5 rounded-xl text-xs font-bold border transition">🎓 科学大追加 (19)</button>
+              <button type="button" data-cat="weak" class="cat-chip px-3 py-1.5 rounded-xl text-xs font-bold border transition">⚠️ 弱点のみ</button>
+              <button type="button" data-cat="flame" class="cat-chip px-3 py-1.5 rounded-xl text-xs font-bold border transition">🔥 炎色反応 (7)</button>
+              <button type="button" data-cat="precipitate" class="cat-chip px-3 py-1.5 rounded-xl text-xs font-bold border transition">🧪 沈殿 (31)</button>
+              <button type="button" data-cat="solution" class="cat-chip px-3 py-1.5 rounded-xl text-xs font-bold border transition">💧 水溶液・錯イオン (22)</button>
+              <button type="button" data-cat="gas_solid" class="cat-chip px-3 py-1.5 rounded-xl text-xs font-bold border transition">💨 気体・単体・酸化物 (21)</button>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-700/50 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">出題形式</span>
+            <div id="hubDirectionBtns" class="inline-flex rounded-xl bg-slate-900/90 p-1 border border-slate-700/70">
+              <button type="button" data-dir="mix" class="dir-btn px-2.5 py-1 rounded-lg text-xs font-bold transition">ミックス</button>
+              <button type="button" data-dir="toColor" class="dir-btn px-2.5 py-1 rounded-lg text-xs font-bold transition">物質→色</button>
+              <button type="button" data-dir="toFormula" class="dir-btn px-2.5 py-1 rounded-lg text-xs font-bold transition">色→物質</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Study & Untimed Practice Modes -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="glass rounded-2xl p-4 border-violet-500/35 hover:border-violet-400/70 transition flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center text-lg shadow-lg shadow-violet-500/20">👁️</span>
+                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-violet-500/15 text-violet-300">視覚暗記・フラッシュカード</span>
+              </div>
+              <div class="font-black text-base text-white">覚えるモード</div>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">大きな発色アニメと豆知識でじっくり視覚インプット。「最初から発色表示」や「もう一度」仕分け対応！</p>
+            </div>
+            <button id="startStudyBtn" type="button" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-400 hover:to-indigo-500 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-violet-500/20 transition">
+              覚えるモードを始める →
+            </button>
+          </div>
+
+          <div class="glass rounded-2xl p-4 border-sky-500/35 hover:border-sky-400/70 transition flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-cyan-600 flex items-center justify-center text-lg shadow-lg shadow-sky-500/20">📝</span>
+                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300">時間制限なし・問題数指定</span>
+              </div>
+              <div class="font-black text-base text-white">マイペース演習</div>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">タイマー＆ライフ制限なし。選んだ問題数を自分のペースで1問ずつ発色確認しながら解けます。</p>
+            </div>
+            <div class="space-y-2">
+              <div id="customCountBtns" class="grid grid-cols-4 gap-1.5">
+                <button type="button" data-count="10" class="ccount-btn py-1.5 rounded-lg text-xs font-bold border transition">10問</button>
+                <button type="button" data-count="20" class="ccount-btn py-1.5 rounded-lg text-xs font-bold border transition">20問</button>
+                <button type="button" data-count="30" class="ccount-btn py-1.5 rounded-lg text-xs font-bold border transition">30問</button>
+                <button type="button" data-count="all" class="ccount-btn py-1.5 rounded-lg text-xs font-bold border transition">全問</button>
+              </div>
+              <button id="startCustomBtn" type="button" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-500 hover:from-sky-400 hover:to-cyan-400 text-slate-950 font-black text-xs sm:text-sm shadow-lg shadow-sky-500/20 transition">
+                マイペース演習をスタート →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Game Mode Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button id="startRushBtn" type="button" class="text-left glass rounded-2xl p-4 border-cyan-500/30 hover:border-cyan-400/70 hover:bg-slate-800/80 transition group relative overflow-hidden">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-lg shadow-lg shadow-orange-500/20">🔥</span>
+              <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300">60秒タイムアタック</span>
+            </div>
+            <div class="font-black text-base text-white group-hover:text-cyan-300 transition">調合ラッシュ</div>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">60秒間で連続調合！5コンボごとにFEVER突入＆時間+2秒ボーナス。</p>
+          </button>
+
+          <button id="startSurvivalBtn" type="button" class="text-left glass rounded-2xl p-4 border-rose-500/30 hover:border-rose-400/70 hover:bg-slate-800/80 transition group relative overflow-hidden">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 to-fuchsia-600 flex items-center justify-center text-lg shadow-lg shadow-rose-500/20">🧪</span>
+              <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-300">ライフ3・解説付き</span>
+            </div>
+            <div class="font-black text-base text-white group-hover:text-rose-300 transition">サバイバル検証</div>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">時間制限なし・3ミス終了。ひっかけ選択肢に耐えつつ豆知識で定着！</p>
+          </button>
+
+          <button id="startWeakBtn" type="button" class="text-left glass rounded-2xl p-4 border-emerald-500/30 hover:border-emerald-400/70 hover:bg-slate-800/80 transition group relative overflow-hidden">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-lg shadow-lg shadow-emerald-500/20">🎯</span>
+              <span id="hubWeakBadge" class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300">未習得・弱点</span>
+            </div>
+            <div class="font-black text-base text-white group-hover:text-emerald-300 transition">弱点スナイプ</div>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">苦手な色・未習得の物質を優先出題。10問集中特訓で完全攻略！</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW 2: ACTIVE GAME -->
+      <section id="viewGame" class="hidden space-y-3">
+        <!-- Game HUD -->
+        <div class="glass rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <button id="quitGameBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700/80 text-xs font-bold text-amber-300 transition">
+              ⏸ 中断
+            </button>
+            <button id="hideChoicesToggleBtn" type="button" class="hidden px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition">
+              🙈 選択肢隠す
+            </button>
+          </div>
+
+          <div class="flex items-center gap-3 sm:gap-4">
+            <div id="hudTimerWrap" class="flex items-center gap-1.5">
+              <span class="text-xs text-slate-400 font-bold">TIME</span>
+              <span id="hudTimer" class="text-base sm:text-lg font-black tabular-nums text-cyan-300">60.0</span>
+            </div>
+            <div id="hudLivesWrap" class="hidden items-center gap-1 text-base" aria-label="残りライフ"></div>
+            <div id="hudProgressWrap" class="hidden items-center gap-1.5">
+              <span class="text-xs text-slate-400 font-bold">問</span>
+              <span id="hudProgress" class="text-sm font-black tabular-nums text-emerald-300">1/10</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <div id="hudComboBadge" class="hidden px-2 py-0.5 rounded-lg bg-amber-500/20 border border-amber-400/50 text-xs font-black text-amber-300 tabular-nums">
+              0 COMBO
+            </div>
+            <div class="text-right leading-tight">
+              <div class="text-[10px] font-bold text-slate-400">SCORE</div>
+              <div id="hudScore" class="text-sm sm:text-base font-black text-white tabular-nums">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Interactive Lab Canvas + Prompt Card -->
+        <div id="stageCard" class="glass rounded-2xl overflow-hidden transition-all duration-200">
+          <!-- Canvas Area -->
+          <div class="relative w-full h-36 sm:h-44 bg-slate-950/70 border-b border-slate-700/50">
+            <canvas id="labCanvas" class="w-full h-full block"></canvas>
+
+            <!-- Top-left category & mode tag -->
+            <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 pointer-events-none">
+              <span id="qCategoryTag" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-900/85 border border-slate-700/80 text-cyan-300"></span>
+              <span id="qDirectionTag" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-900/85 border border-slate-700/80 text-slate-300"></span>
+            </div>
+
+            <!-- Fever Banner -->
+            <div id="feverTag" class="hidden absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-black bg-gradient-to-r from-amber-400 to-fuchsia-500 text-slate-950 shadow-lg pointer-events-none">
+              🔥 FEVER ×4
+            </div>
+          </div>
+
+          <!-- Question Prompt -->
+          <div class="p-3 sm:p-3.5 text-center">
+            <div id="qSubLabel" class="text-xs font-bold text-slate-400 mb-1"></div>
+            <div id="qMainPrompt" class="chem-formula text-2xl sm:text-3xl font-black text-white tracking-tight"></div>
+            <div id="qHintText" class="text-xs text-slate-300/90 mt-1 min-h-[1rem]"></div>
+          </div>
+        </div>
+
+        <!-- Hidden Choices Reveal Trigger (Untimed Modes) -->
+        <div id="revealChoicesWrap" class="hidden">
+          <button id="revealChoicesBtn" type="button" class="w-full glass rounded-2xl py-6 px-4 border-dashed border-cyan-400/50 hover:border-cyan-300 hover:bg-slate-800/80 transition text-center space-y-1">
+            <div class="text-sm sm:text-base font-black text-cyan-300">👀 タップして選択肢を表示</div>
+            <div class="text-[11px] text-slate-400">まずは頭の中で色を思い出してみよう（Spaceキーでも表示）</div>
+          </button>
+        </div>
+
+        <!-- 4 Choices Grid -->
+        <div id="choicesGrid" class="grid grid-cols-2 gap-2.5"></div>
+
+        <!-- "Don't Know" button (for Survival & Weakness modes) -->
+        <div id="dontKnowWrap" class="hidden flex justify-center">
+          <button id="dontKnowBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-xs font-bold text-slate-300 transition">
+            分からない（解説を見る）
+          </button>
+        </div>
+
+        <!-- Feedback & Explanation Drawer (shown after wrong answer or in Survival/Snipe) -->
+        <div id="feedbackBox" class="hidden glass rounded-2xl p-3.5 sm:p-4 space-y-2.5 animate-pop">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="fbStatusBadge" class="px-2.5 py-0.5 rounded-lg text-xs font-black"></span>
+              <span id="fbAnswerTitle" class="chem-formula text-sm sm:text-base font-extrabold text-white"></span>
+            </div>
+            <span id="fbColorChip" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-900 border border-slate-700 shrink-0">
+              <span id="fbColorDot" class="w-3 h-3 rounded-full border border-white/30"></span>
+              <span id="fbColorName"></span>
+            </span>
+          </div>
+          <p id="fbTipText" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button id="fbToggleWeakBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold border transition">
+              ＋ 弱点に登録
+            </button>
+            <button id="nextQuestionBtn" type="button" class="flex-1 sm:flex-none px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-extrabold text-sm shadow-lg shadow-cyan-500/20 transition">
+              次の問題へ →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2B: VISUAL STUDY MODE (覚えるモード) -->
+      <section id="viewStudy" class="hidden space-y-3 animate-pop">
+        <div class="glass rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <button id="quitStudyBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700/80 text-xs font-bold text-amber-300 transition">
+            ⏸ 中断して保存
+          </button>
+
+          <div class="flex items-center gap-2">
+            <span id="studyProgressText" class="text-xs sm:text-sm font-black tabular-nums text-violet-300">1 / 60</span>
+            <span id="studyMasteredCount" class="text-[11px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-full">覚えた 0</span>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button id="studyAutoRevealBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition">
+              👁️ 最初から発色
+            </button>
+            <button id="studyShuffleBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 transition">
+              🔀 シャッフル
+            </button>
+          </div>
+        </div>
+
+        <!-- Visual Study Stage Card -->
+        <div id="studyStageCard" class="glass rounded-2xl overflow-hidden transition-all duration-300">
+          <div class="relative w-full h-44 sm:h-52 bg-slate-950/80 border-b border-slate-700/50 cursor-pointer" id="studyCanvasWrap">
+            <canvas id="studyCanvas" class="w-full h-full block"></canvas>
+
+            <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 pointer-events-none">
+              <span id="studyCatTag" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-900/85 border border-slate-700/80 text-violet-300"></span>
+              <span id="studyWeakTag" class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/20 border border-rose-400/40 text-rose-200">⚠️ 弱点</span>
+            </div>
+
+            <div id="studyColorOverlay" class="hidden absolute bottom-3 right-3 px-3.5 py-1.5 rounded-full bg-slate-950/90 border border-white/20 shadow-xl flex items-center gap-2 pointer-events-none">
+              <span id="studyOverlayDot" class="w-4 h-4 rounded-full border border-white/40"></span>
+              <span id="studyOverlayName" class="text-sm font-black text-white"></span>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 text-center space-y-2.5">
+            <div id="studySubName" class="text-xs font-bold text-slate-400"></div>
+            <div id="studyFormula" class="chem-formula text-3xl sm:text-4xl font-black text-white tracking-tight"></div>
+            <div id="studyReaction" class="text-xs sm:text-sm font-semibold text-cyan-200/90 bg-cyan-500/10 border border-cyan-500/20 rounded-xl px-3 py-2 inline-block max-w-full"></div>
+
+            <!-- Reveal Trigger -->
+            <div id="studyRevealWrap" class="pt-2">
+              <button id="studyRevealBtn" type="button" class="w-full sm:w-auto px-8 py-3 rounded-2xl bg-gradient-to-r from-violet-500 via-fuchsia-500 to-cyan-500 hover:brightness-110 text-white font-black text-sm sm:text-base shadow-xl shadow-fuchsia-500/20 transition">
+                🧪 発色させる（答えとコツを見る）
+              </button>
+              <div class="text-[11px] text-slate-400 mt-1.5">カードタップ / Spaceキーでも発色</div>
+            </div>
+
+            <!-- Revealed Answer & Tip -->
+            <div id="studyAnswerPanel" class="hidden pt-2 space-y-3 text-left animate-pop">
+              <div class="rounded-xl bg-slate-900/85 border border-slate-700/80 p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-slate-400">リアル発色・覚えるコツ</span>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-black bg-slate-800 border border-slate-600">
+                    <span id="studyAnsDot" class="w-3.5 h-3.5 rounded-full border border-white/30"></span>
+                    <span id="studyAnsColor" class="text-white"></span>
+                  </span>
+                </div>
+                <p id="studyAnsTip" class="text-sm text-slate-100 leading-relaxed"></p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <button id="studyAgainBtn" type="button" class="py-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/50 text-rose-200 font-extrabold text-sm transition">
+                  🔁 もう一度
+                </button>
+                <button id="studyKnowBtn" type="button" class="py-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 font-extrabold text-sm transition">
+                  ✅ 覚えた！
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prev / Next Browse Bar -->
+        <div class="flex items-center justify-between gap-2">
+          <button id="studyPrevBtn" type="button" class="px-4 py-2 rounded-xl glass hover:bg-slate-800 text-xs font-bold text-slate-300 transition">
+            ← 前の物質
+          </button>
+          <span class="text-[11px] text-slate-400">スワイプ / ←→キーで移動</span>
+          <button id="studyNextBtn" type="button" class="px-4 py-2 rounded-xl glass hover:bg-slate-800 text-xs font-bold text-slate-300 transition">
+            次の物質 →
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW 3: RESULT SCREEN -->
+      <section id="viewResult" class="hidden space-y-4 animate-pop">
+        <div class="glass rounded-2xl p-5 text-center space-y-3">
+          <div id="resRankBadge" class="inline-flex items-center justify-center w-16 h-16 rounded-2xl text-3xl font-black mx-auto shadow-xl"></div>
+          <div>
+            <div id="resModeLabel" class="text-xs font-bold text-cyan-300 uppercase tracking-wider"></div>
+            <h2 id="resTitle" class="text-2xl font-black text-white mt-0.5">実験完了！</h2>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 pt-2">
+            <div class="bg-slate-900/75 rounded-xl p-3 border border-slate-700/60">
+              <div class="text-[10px] font-bold text-slate-400">SCORE</div>
+              <div id="resScore" class="text-xl font-black text-amber-400 tabular-nums">0</div>
+            </div>
+            <div class="bg-slate-900/75 rounded-xl p-3 border border-slate-700/60">
+              <div class="text-[10px] font-bold text-slate-400">正答率</div>
+              <div id="resAccuracy" class="text-xl font-black text-emerald-400 tabular-nums">0%</div>
+            </div>
+            <div class="bg-slate-900/75 rounded-xl p-3 border border-slate-700/60">
+              <div class="text-[10px] font-bold text-slate-400">MAX COMBO</div>
+              <div id="resMaxCombo" class="text-xl font-black text-fuchsia-400 tabular-nums">0</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-2.5 pt-2">
+            <button id="replayBtn" type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-extrabold text-sm shadow-lg transition">
+              もう一回プレイ
+            </button>
+            <button id="resultWeakBtn" type="button" class="hidden px-5 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/50 text-rose-200 font-extrabold text-sm transition">
+              ミスした問題だけ復習
+            </button>
+            <button id="backToHubBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm transition">
+              ホームへ
+            </button>
+          </div>
+        </div>
+
+        <!-- Session Review List -->
+        <div id="resMistakesCard" class="hidden glass rounded-2xl p-4 space-y-2.5">
+          <div class="text-sm font-black text-rose-300 flex items-center gap-1.5">
+            <span>⚠️</span> 今回ミス・分からなかった物質（弱点に追加済み）
+          </div>
+          <div id="resMistakesList" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: COLOR DEX (図鑑) -->
+      <section id="viewDex" class="hidden space-y-3 animate-pop">
+        <div class="glass rounded-2xl p-3.5 space-y-3">
+          <div class="flex items-center gap-2">
+            <input id="dexSearchInput" type="search" placeholder="物質名・化学式・色で検索 (例: Ag, 赤褐, 炎)" class="w-full px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+          </div>
+
+          <!-- Category filter -->
+          <div id="dexCatFilters" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" data-dcat="all" class="dcat-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold border transition">すべて</button>
+            <button type="button" data-dcat="titech" class="dcat-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold border transition">🎓 科学大追加</button>
+            <button type="button" data-dcat="weak" class="dcat-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold border transition">⚠️ 弱点のみ</button>
+            <button type="button" data-dcat="flame" class="dcat-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold border transition">🔥 炎色反応</button>
+            <button type="button" data-dcat="precipitate" class="dcat-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold border transition">🧪 沈殿</button>
+            <button type="button" data-dcat="solution" class="dcat-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold border transition">💧 水溶液・錯イオン</button>
+            <button type="button" data-dcat="gas_solid" class="dcat-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold border transition">💨 気体・単体・酸化物</button>
+          </div>
+
+          <!-- Color family filter -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1 border-t border-slate-700/50">
+            <span class="text-[11px] font-bold text-slate-400 shrink-0 mr-1">色系統:</span>
+            <button type="button" data-cfamily="all" class="cfam-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition">全色</button>
+            <button type="button" data-cfamily="red" class="cfam-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition">赤・紅・桃</button>
+            <button type="button" data-cfamily="yellow" class="cfam-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition">黄・橙</button>
+            <button type="button" data-cfamily="green" class="cfam-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition">緑・青緑</button>
+            <button type="button" data-cfamily="blue" class="cfam-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition">青・紫</button>
+            <button type="button" data-cfamily="brown_dark" class="cfam-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition">褐・赤褐・黒</button>
+            <button type="button" data-cfamily="white" class="cfam-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition">白・無色</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between px-1">
+          <div id="dexCountLabel" class="text-xs font-bold text-slate-400">81件表示中</div>
+          <div class="text-[11px] text-slate-400">タップでリアル発色アニメ＆解説</div>
+        </div>
+
+        <div id="dexGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </section>
+
+      <!-- VIEW 5: STATS & BACKUP -->
+      <section id="viewStats" class="hidden space-y-4 animate-pop">
+        <div class="glass rounded-2xl p-4 space-y-3">
+          <h2 class="text-base font-black text-white">分野別マスター進捗</h2>
+          <div id="statsBars" class="space-y-3"></div>
+        </div>
+
+        <div class="glass rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-black text-white">データ管理（バックアップ）</h2>
+            <span class="text-[11px] text-slate-400">ローカル自動保存</span>
+          </div>
+          <p class="text-xs text-slate-400">学習記録は端末に保存されます。別端末への移行やバックアップにはJSON出力が使えます。</p>
+          <div class="flex flex-wrap gap-2">
+            <button id="exportJsonBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-cyan-300 transition">
+              記録をコピー (JSON)
+            </button>
+            <button id="openImportModalBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200 transition">
+              JSONから復元
+            </button>
+            <button id="openResetModalBtn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-xs font-bold text-rose-300 transition">
+              記録をリセット
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="メインナビゲーション">
+      <div class="max-w-3xl mx-auto grid grid-cols-3 h-16">
+        <button id="navHub" type="button" data-tab="hub" class="nav-tab flex flex-col items-center justify-center gap-0.5 text-cyan-400 font-bold">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          <span class="text-[11px]">プレイ</span>
+        </button>
+        <button id="navDex" type="button" data-tab="dex" class="nav-tab flex flex-col items-center justify-center gap-0.5 text-slate-400 font-bold">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          <span class="text-[11px]">カラー図鑑</span>
+        </button>
+        <button id="navStats" type="button" data-tab="stats" class="nav-tab flex flex-col items-center justify-center gap-0.5 text-slate-400 font-bold">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"/>
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          <span class="text-[11px]">記録</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Dex Detail Modal -->
+  <div id="dexModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-2xl max-w-md w-full overflow-hidden shadow-2xl animate-pop">
+      <div class="relative h-44 bg-slate-950 border-b border-slate-700/60">
+        <canvas id="dexCanvas" class="w-full h-full block"></canvas>
+        <button id="closeDexModalBtn" type="button" aria-label="閉じる" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-slate-900/90 border border-slate-700 text-slate-200 flex items-center justify-center font-bold hover:bg-slate-800">
+          ✕
+        </button>
+        <span id="dexModalCat" class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-900/85 border border-slate-700 text-cyan-300"></span>
+      </div>
+      <div class="p-4 space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div id="dexModalFormula" class="chem-formula text-2xl font-black text-white"></div>
+            <div id="dexModalName" class="text-xs font-bold text-slate-400"></div>
+          </div>
+          <span id="dexModalColorPill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-slate-900 border border-slate-700">
+            <span id="dexModalColorDot" class="w-3.5 h-3.5 rounded-full border border-white/30"></span>
+            <span id="dexModalColorName"></span>
+          </span>
+        </div>
+        <div id="dexModalReaction" class="text-xs font-semibold text-cyan-200/90 bg-cyan-500/10 border border-cyan-500/20 rounded-xl px-3 py-2"></div>
+        <p id="dexModalTip" class="text-sm text-slate-200 leading-relaxed"></p>
+        <div class="flex items-center justify-between pt-2 border-t border-slate-700/60">
+          <span id="dexModalRecord" class="text-xs font-bold text-slate-400"></span>
+          <button id="dexToggleWeakBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import Modal -->
+  <div id="importModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-2xl max-w-md w-full p-4 space-y-3 animate-pop">
+      <div class="flex items-center justify-between">
+        <h3 class="font-black text-base text-white">JSONデータから復元</h3>
+        <button id="closeImportModalBtn" type="button" class="text-slate-400 hover:text-white font-bold">✕</button>
+      </div>
+      <textarea id="importTextarea" rows="5" placeholder='エクスポートしたJSONをここに貼り付け...' class="w-full rounded-xl bg-slate-900 border border-slate-700 p-3 text-slate-100 text-xs font-mono focus:outline-none focus:border-cyan-400"></textarea>
+      <div class="flex justify-end gap-2">
+        <button id="cancelImportBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 text-xs font-bold text-slate-300">キャンセル</button>
+        <button id="confirmImportBtn" type="button" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-black">復元する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause / Suspend Modal -->
+  <div id="pauseModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-2xl max-w-sm w-full p-5 space-y-4 animate-pop text-center">
+      <div class="w-12 h-12 rounded-2xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-2xl mx-auto">⏸</div>
+      <div>
+        <h3 class="font-black text-lg text-white">一時停止中</h3>
+        <p id="pauseModalDesc" class="text-xs text-slate-300 mt-1">途中保存してホームに戻れば、あとから続きを再開できます。</p>
+      </div>
+      <div class="space-y-2">
+        <button id="pauseResumeBtn" type="button" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-black text-sm shadow-lg transition">
+          ▶ このまま再開する
+        </button>
+        <button id="pauseSaveQuitBtn" type="button" class="w-full py-2.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/50 text-amber-200 font-extrabold text-sm transition">
+          💾 中断してホームへ（途中保存）
+        </button>
+        <button id="pauseDiscardQuitBtn" type="button" class="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs transition">
+          保存せずに終了する
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirm Modal -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-2xl max-w-sm w-full p-4 space-y-3 animate-pop">
+      <h3 class="font-black text-base text-rose-300">学習記録をリセットしますか？</h3>
+      <p class="text-xs text-slate-300 leading-relaxed">ベストスコア、習得状況、弱点リストがすべて初期化されます。この操作は取り消せません。</p>
+      <div class="flex justify-end gap-2 pt-1">
+        <button id="cancelResetBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 text-xs font-bold text-slate-300">キャンセル</button>
+        <button id="confirmResetBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-black">リセットする</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900/95 border border-cyan-400/50 text-xs font-bold text-cyan-200 shadow-xl"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // ============================================================
+      // 1. INORGANIC CHEMISTRY COLOR DATABASE (60 EXAM-VERIFIED ITEMS)
+      // ============================================================
+      const ITEMS = [
+        // --- 炎色反応 (7) ---
+        { id: 'fl_li', cat: 'flame', visual: 'flame', formula: 'Li', name: 'リチウム（炎色反応）', reaction: 'Li⁺ を含む試料を白金線で炎に入れる', color: '赤', hex: '#ef4444', hex2: '#fca5a5', family: 'red', distractors: ['紅', '橙赤', '赤紫'], tip: '語呂「リアカー無きK村…」の「リ（赤）」。Ca(橙赤)・Sr(紅)との3赤系の見分けが定番！' },
+        { id: 'fl_na', cat: 'flame', visual: 'flame', formula: 'Na', name: 'ナトリウム（炎色反応）', reaction: 'Na⁺ を含む試料を炎に入れる', color: '黄', hex: '#facc15', hex2: '#fef08a', family: 'yellow', distractors: ['橙赤', '黄緑', '白'], tip: 'トンネルのナトリウムランプと同じ強烈な黄色（D線 589 nm）。微量でも他の炎色をかき消すほど強い。' },
+        { id: 'fl_k', cat: 'flame', visual: 'flame', formula: 'K', name: 'カリウム（炎色反応）', reaction: 'K⁺ を含む試料を炎に入れる', color: '赤紫', hex: '#a855f7', hex2: '#e9d5ff', family: 'blue', distractors: ['青紫', '赤', '黄'], tip: 'Naの黄色に隠れやすいため、青色のコバルトガラスを通して観察すると赤紫がはっきり見える。' },
+        { id: 'fl_cu', cat: 'flame', visual: 'flame', formula: 'Cu', name: '銅（炎色反応）', reaction: 'Cu²⁺ を含む試料を炎に入れる', color: '青緑', hex: '#14b8a6', hex2: '#99f6e4', family: 'green', distractors: ['黄緑', '青', '緑'], tip: '花火の青緑色の正体！「動力（Cu・青緑）」。バリウムの「黄緑」と混同しやすいので注意。' },
+        { id: 'fl_ca', cat: 'flame', visual: 'flame', formula: 'Ca', name: 'カルシウム（炎色反応）', reaction: 'Ca²⁺ を含む試料を炎に入れる', color: '橙赤', hex: '#f97316', hex2: '#fed7aa', family: 'yellow', distractors: ['赤', '紅', '黄'], tip: 'Li(赤)・Sr(紅)よりオレンジ寄り。「か（Ca）とう（橙赤）さん」で覚えると一発！' },
+        { id: 'fl_sr', cat: 'flame', visual: 'flame', formula: 'Sr', name: 'ストロンチウム（炎色反応）', reaction: 'Sr²⁺ を含む試料を炎に入れる', color: '紅', hex: '#be123c', hex2: '#fda4af', family: 'red', distractors: ['赤', '橙赤', '赤紫'], tip: '深みのある「紅（くれない）」。赤い打ち上げ花火や道路の発煙筒に使われる。' },
+        { id: 'fl_ba', cat: 'flame', visual: 'flame', formula: 'Ba', name: 'バリウム（炎色反応）', reaction: 'Ba²⁺ を含む試料を炎に入れる', color: '黄緑', hex: '#84cc16', hex2: '#d9f99d', family: 'green', distractors: ['青緑', '黄', '緑'], tip: '語呂「馬力（Ba・緑）」の黄緑色。緑色の花火の主役！Cu(青緑)とペアで整理。' },
+
+        // --- 沈殿 (25) ---
+        { id: 'pr_agcl', cat: 'precipitate', visual: 'precipitate', formula: 'AgCl', name: '塩化銀', reaction: 'Ag⁺ + Cl⁻ → AgCl↓', color: '白', hex: '#f8fafc', hex2: '#cbd5e1', family: 'white', distractors: ['淡黄', '黄', '褐'], tip: 'ハロゲン化銀は原子番号が増えるほど濃色化（AgCl白→AgBr淡黄→AgI黄）。NH₃水に溶け、光で分解し黒変。' },
+        { id: 'pr_agbr', cat: 'precipitate', visual: 'precipitate', formula: 'AgBr', name: '臭化銀', reaction: 'Ag⁺ + Br⁻ → AgBr↓', color: '淡黄', hex: '#fef08a', hex2: '#fde047', family: 'yellow', distractors: ['白', '黄', '赤褐'], tip: '写真フィルムの感光剤。AgCl(白)とAgI(黄)のちょうど中間色！' },
+        { id: 'pr_agi', cat: 'precipitate', visual: 'precipitate', formula: 'AgI', name: 'ヨウ化銀', reaction: 'Ag⁺ + I⁻ → AgI↓', color: '黄', hex: '#eab308', hex2: '#fef08a', family: 'yellow', distractors: ['淡黄', '白', '赤褐'], tip: 'ハロゲン化銀で最も色が濃く、NH₃水には溶けない（S₂O₃²⁻には溶ける）。人工降雨の核にも使われる。' },
+        { id: 'pr_zns', cat: 'precipitate', visual: 'precipitate', formula: 'ZnS', name: '硫化亜鉛', reaction: 'Zn²⁺ + S²⁻ (塩基性) → ZnS↓', color: '白', hex: '#f1f5f9', hex2: '#cbd5e1', family: 'white', distractors: ['黒', '黄', '淡桃'], tip: '硫化物沈殿は基本「黒」だが、ZnS(白)・CdS(黄)・MnS(淡桃)の3大例外が超頻出！' },
+        { id: 'pr_cds', cat: 'precipitate', visual: 'precipitate', formula: 'CdS', name: '硫化カドミウム', reaction: 'Cd²⁺ + H₂S (酸性OK) → CdS↓', color: '黄', hex: '#facc15', hex2: '#fef08a', family: 'yellow', distractors: ['黒', '白', '淡桃'], tip: '絵の具「カドミウムイエロー」の原料。酸性条件でも沈殿する黄色硫化物。' },
+        { id: 'pr_mns', cat: 'precipitate', visual: 'precipitate', formula: 'MnS', name: '硫化マンガン(II)', reaction: 'Mn²⁺ + S²⁻ (塩基性) → MnS↓', color: '淡桃', hex: '#f9a8d4', hex2: '#fce7f3', family: 'red', distractors: ['黒', '白', '赤紫'], tip: '塩基性でのみ沈殿する淡いピンク色。Mn²⁺水溶液も淡桃色なのでセットで覚えやすい！' },
+        { id: 'pr_cus', cat: 'precipitate', visual: 'precipitate', formula: 'CuS', name: '硫化銅(II)', reaction: 'Cu²⁺ + H₂S (酸性OK) → CuS↓', color: '黒', hex: '#1e293b', hex2: '#475569', family: 'brown_dark', distractors: ['青白', '赤褐', '白'], tip: 'Cu²⁺は青いのに、硫化物CuSになると真っ黒！酸性条件でも沈殿する代表格。' },
+        { id: 'pr_ag2s', cat: 'precipitate', visual: 'precipitate', formula: 'Ag₂S', name: '硫化銀', reaction: '2Ag⁺ + H₂S (酸性OK) → Ag₂S↓', color: '黒', hex: '#0f172a', hex2: '#334155', family: 'brown_dark', distractors: ['褐', '白', '黄'], tip: '温泉で銀の指輪が黒ずむ原因がまさにこれ！Ag₂O(褐)と混同しやすいので要注意。' },
+        { id: 'pr_pbs', cat: 'precipitate', visual: 'precipitate', formula: 'PbS', name: '硫化鉛(II)', reaction: 'Pb²⁺ + H₂S (酸性OK) → PbS↓', color: '黒', hex: '#18181b', hex2: '#3f3f46', family: 'brown_dark', distractors: ['白', '黄', '褐'], tip: '酢酸鉛(II)紙にH₂Sを当てると黒変する検出反応の正体。' },
+        { id: 'pr_fes', cat: 'precipitate', visual: 'precipitate', formula: 'FeS', name: '硫化鉄(II)', reaction: 'Fe²⁺ + S²⁻ (塩基性) → FeS↓', color: '黒', hex: '#27272a', hex2: '#52525b', family: 'brown_dark', distractors: ['緑白', '赤褐', '黄'], tip: '塩基性で沈殿する黒色硫化物。希硫酸を加えると卵の腐った臭いのH₂Sを発生する。' },
+        { id: 'pr_feoh2', cat: 'precipitate', visual: 'precipitate', formula: 'Fe(OH)₂', name: '水酸化鉄(II)', reaction: 'Fe²⁺ + 2OH⁻ → Fe(OH)₂↓', color: '緑白', hex: '#86efac', hex2: '#dcfce7', family: 'green', distractors: ['赤褐', '白', '青白'], tip: 'Fe²⁺(淡緑)の延長で「緑白色」。空気に触れるとすぐ酸化されて赤褐色のFe(OH)₃に変化！' },
+        { id: 'pr_feoh3', cat: 'precipitate', visual: 'precipitate', formula: 'Fe(OH)₃', name: '水酸化鉄(III)', reaction: 'Fe³⁺ + 3OH⁻ → Fe(OH)₃↓', color: '赤褐', hex: '#9a3412', hex2: '#ea580c', family: 'brown_dark', distractors: ['緑白', '黄褐', '黒'], tip: '赤さびのイメージ。過剰のNaOHにも過剰のNH₃水にも溶けない。' },
+        { id: 'pr_cuoh2', cat: 'precipitate', visual: 'precipitate', formula: 'Cu(OH)₂', name: '水酸化銅(II)', reaction: 'Cu²⁺ + 2OH⁻ (少量NH₃) → Cu(OH)₂↓', color: '青白', hex: '#60a5fa', hex2: '#bfdbfe', family: 'blue', distractors: ['深青', '白', '青緑'], tip: '加熱すると脱水して黒色のCuOに変化！過剰のNH₃水を加えると溶けて深青色の[Cu(NH₃)₄]²⁺になる。' },
+        { id: 'pr_aloh3', cat: 'precipitate', visual: 'precipitate', formula: 'Al(OH)₃', name: '水酸化アルミニウム', reaction: 'Al³⁺ + 3OH⁻ → Al(OH)₃↓', color: '白', hex: '#f8fafc', hex2: '#e2e8f0', family: 'white', distractors: ['青白', '緑白', '淡黄'], tip: 'ゲル状の白色沈殿。両性なので過剰NaOHには溶けるが、過剰NH₃水には溶けない（Znとの違い！）。' },
+        { id: 'pr_znoh2', cat: 'precipitate', visual: 'precipitate', formula: 'Zn(OH)₂', name: '水酸化亜鉛', reaction: 'Zn²⁺ + 2OH⁻ → Zn(OH)₂↓', color: '白', hex: '#f8fafc', hex2: '#cbd5e1', family: 'white', distractors: ['緑白', '青白', '淡黄'], tip: '過剰のNaOHにも過剰のNH₃水にも溶けて無色透明の錯イオンになる優等生。' },
+        { id: 'pr_ag2o', cat: 'precipitate', visual: 'precipitate', formula: 'Ag₂O', name: '酸化銀', reaction: '2Ag⁺ + 2OH⁻ → Ag₂O↓ + H₂O', color: '褐', hex: '#78350f', hex2: '#b45309', family: 'brown_dark', distractors: ['黒', '赤褐', '白'], tip: 'AgOHは不安定ですぐ脱水し褐色のAg₂Oに！過剰のNH₃水には溶けて無色の[Ag(NH₃)₂]⁺になる。' },
+        { id: 'pr_bacro4', cat: 'precipitate', visual: 'precipitate', formula: 'BaCrO₄', name: 'クロム酸バリウム', reaction: 'Ba²⁺ + CrO₄²⁻ → BaCrO₄↓', color: '黄', hex: '#facc15', hex2: '#fef08a', family: 'yellow', distractors: ['赤褐', '白', '橙赤'], tip: 'CrO₄²⁻(黄)の色をそのまま受け継ぐ黄色沈殿。酢酸には溶けないが強酸には溶ける。' },
+        { id: 'pr_pbcro4', cat: 'precipitate', visual: 'precipitate', formula: 'PbCrO₄', name: 'クロム酸鉛(II)', reaction: 'Pb²⁺ + CrO₄²⁻ → PbCrO₄↓', color: '黄', hex: '#eab308', hex2: '#fde047', family: 'yellow', distractors: ['赤褐', '白', '橙赤'], tip: '黄色顔料「クロムイエロー」。BaCrO₄(黄)とペアで覚え、Ag₂CrO₄(赤褐)を例外として押さえる！' },
+        { id: 'pr_ag2cro4', cat: 'precipitate', visual: 'precipitate', formula: 'Ag₂CrO₄', name: 'クロム酸銀', reaction: '2Ag⁺ + CrO₄²⁻ → Ag₂CrO₄↓', color: '赤褐', hex: '#991b1b', hex2: '#dc2626', family: 'brown_dark', distractors: ['黄', '褐', '白'], tip: '超頻出ひっかけ！BaCrO₄・PbCrO₄は黄色なのに、Ag₂CrO₄だけは「赤褐色」沈殿！' },
+        { id: 'pr_baso4', cat: 'precipitate', visual: 'precipitate', formula: 'BaSO₄', name: '硫酸バリウム', reaction: 'Ba²⁺ + SO₄²⁻ → BaSO₄↓', color: '白', hex: '#ffffff', hex2: '#e2e8f0', family: 'white', distractors: ['黄', '淡黄', '青白'], tip: '胃のレントゲン造影剤として飲むあの白い液体。酸にも塩基にも溶けない超難溶性。' },
+        { id: 'pr_pbcl2', cat: 'precipitate', visual: 'precipitate', formula: 'PbCl₂', name: '塩化鉛(II)', reaction: 'Pb²⁺ + 2Cl⁻ (冷水) → PbCl₂↓', color: '白', hex: '#f1f5f9', hex2: '#cbd5e1', family: 'white', distractors: ['黄', '黒', '淡黄'], tip: 'AgClと同じ白色沈殿だが、PbCl₂は「熱水には溶ける」のが系統分離の決め手！' },
+        { id: 'pr_caco3', cat: 'precipitate', visual: 'precipitate', formula: 'CaCO₃', name: '炭酸カルシウム', reaction: 'Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O', color: '白', hex: '#f8fafc', hex2: '#e2e8f0', family: 'white', distractors: ['淡黄', '青白', '無色'], tip: '石灰水が白く濁る正体。さらにCO₂を吹き込むとCa(HCO₃)₂になって透明に戻る。' },
+        { id: 'pr_prussian', cat: 'precipitate', visual: 'precipitate', formula: 'Fe₄[Fe(CN)₆]₃', name: '濃青色沈殿（ベルリン青）', reaction: 'Fe³⁺ + [Fe(CN)₆]⁴⁻ (または Fe²⁺ + [Fe(CN)₆]³⁻)', color: '濃青', hex: '#1e3a8a', hex2: '#3b82f6', family: 'blue', distractors: ['血赤', '赤褐', '青白'], tip: '葛飾北斎の浮世絵にも使われたプルシアンブルー。Fe²⁺とFe³⁺のどちらを検出するか組み合わせに注意！' },
+        { id: 'pr_cu2fecn6', cat: 'precipitate', visual: 'precipitate', formula: 'Cu₂[Fe(CN)₆]', name: 'ヘキサシアノ鉄(II)酸銅(II)', reaction: '2Cu²⁺ + [Fe(CN)₆]⁴⁻ → Cu₂[Fe(CN)₆]↓', color: '赤褐', hex: '#7f1d1d', hex2: '#b91c1c', family: 'brown_dark', distractors: ['濃青', '青白', '黒'], tip: '鉄と違ってCu²⁺ + [Fe(CN)₆]⁴⁻は「赤褐色」沈殿！浸透圧の半透膜実験でも登場する。' },
+        { id: 'pr_mgoh2', cat: 'precipitate', visual: 'precipitate', formula: 'Mg(OH)₂', name: '水酸化マグネシウム', reaction: 'Mg²⁺ + 2OH⁻ → Mg(OH)₂↓', color: '白', hex: '#f8fafc', hex2: '#e2e8f0', family: 'white', distractors: ['緑白', '淡黄', '青白'], tip: 'Ca(OH)₂やBa(OH)₂と違い、Mg(OH)₂は水に溶けにくい白色沈殿。' },
+        { id: 'pr_fe2_fecn6', cat: 'precipitate', tier: 'titech', visual: 'precipitate', formula: 'Fe²⁺ + [Fe(CN)₆]⁴⁻', name: '鉄(II)イオン＋黄血塩', reaction: 'Fe²⁺ に K₄[Fe(CN)₆] 水溶液を加える', color: '青白', hex: '#60a5fa', hex2: '#bfdbfe', family: 'blue', distractors: ['濃青', '褐', '血赤'], tip: '科学大頻出トラップ！濃青色沈殿になるのはFe³⁺との組み合わせ。Fe²⁺＋黄血塩は「青白色沈殿」（空気酸化で濃青へ）。' },
+        { id: 'pr_croh3', cat: 'precipitate', tier: 'titech', visual: 'precipitate', formula: 'Cr(OH)₃', name: '水酸化クロム(III)', reaction: 'Cr³⁺ + 3OH⁻ → Cr(OH)₃↓', color: '灰緑', hex: '#6b8e78', hex2: '#a7f3d0', family: 'green', distractors: ['緑白', '黄', '白'], tip: '両性水酸化物の代表格。過剰NaOHには溶けて緑色の[Cr(OH)₄]⁻になるが、過剰NH₃水にはほぼ不溶。' },
+        { id: 'pr_pbi2', cat: 'precipitate', tier: 'titech', visual: 'precipitate', formula: 'PbI₂', name: 'ヨウ化鉛(II)', reaction: 'Pb²⁺ + 2I⁻ → PbI₂↓', color: '黄', hex: '#eab308', hex2: '#fef08a', family: 'yellow', distractors: ['白', '黒', '赤褐'], tip: '熱水に溶け、冷却するとキラキラ輝く黄金色の鱗片状結晶（ゴールデンレイン）が析出する！' },
+        { id: 'pr_ag2co3', cat: 'precipitate', tier: 'titech', visual: 'precipitate', formula: 'Ag₂CO₃', name: '炭酸銀', reaction: '2Ag⁺ + CO₃²⁻ → Ag₂CO₃↓', color: '淡黄', hex: '#fef08a', hex2: '#fde047', family: 'yellow', distractors: ['白', '褐', '黒'], tip: 'CaCO₃(白)と違い、炭酸銀は「淡黄色」沈殿！銀塩は白以外が多いので正誤問題で狙われる。' },
+        { id: 'pr_ag3po4', cat: 'precipitate', tier: 'titech', visual: 'precipitate', formula: 'Ag₃PO₄', name: 'リン酸銀', reaction: '3Ag⁺ + PO₄³⁻ → Ag₃PO₄↓', color: '黄', hex: '#facc15', hex2: '#fef08a', family: 'yellow', distractors: ['白', '赤褐', '褐'], tip: 'AgIと同じ黄色沈殿だが、Ag₃PO₄は希硝酸やNH₃水に溶けるのが違い！' },
+        { id: 'pr_mno2', cat: 'precipitate', tier: 'titech', visual: 'precipitate', formula: 'MnO₂', name: '酸化マンガン(IV)', reaction: 'MnO₄⁻ が中性・塩基性で還元される', color: '黒褐', hex: '#3f2e21', hex2: '#78350f', family: 'brown_dark', distractors: ['淡桃', '赤紫', '緑'], tip: 'MnO₄⁻は酸性ならほぼ無色(淡桃)のMn²⁺だが、中性・塩基性では「黒褐色沈殿」のMnO₂になる！' },
+
+        // --- 水溶液・錯イオン (14) ---
+        { id: 'so_cu2', cat: 'solution', visual: 'solution', formula: 'Cu²⁺ (aq)', name: '銅(II)イオン水溶液', reaction: '硫酸銅(II)五水和物 CuSO₄·5H₂O を水に溶かす', color: '青', hex: '#38bdf8', hex2: '#0284c7', family: 'blue', distractors: ['深青', '青緑', '緑'], tip: '実際はアクア錯イオン [Cu(H₂O)₆]²⁺ の鮮やかな青色。無水CuSO₄は「白」なので水検出に使う！' },
+        { id: 'so_cunh3', cat: 'solution', visual: 'solution', formula: '[Cu(NH₃)₄]²⁺', name: 'テトラアンミン銅(II)イオン', reaction: 'Cu(OH)₂↓ + 過剰 NH₃水 → [Cu(NH₃)₄]²⁺', color: '深青', hex: '#1d4ed8', hex2: '#1e3a8a', family: 'blue', distractors: ['青', '青白', '無色'], tip: '配位子がH₂O→NH₃に変わると、鮮やかな青から吸い込まれるような「深青色（ロイヤルブルー）」へ！' },
+        { id: 'so_fe2', cat: 'solution', visual: 'solution', formula: 'Fe²⁺ (aq)', name: '鉄(II)イオン水溶液', reaction: 'FeSO₄ を水に溶かす', color: '淡緑', hex: '#86efac', hex2: '#22c55e', family: 'green', distractors: ['黄褐', '緑', '淡桃'], tip: '薄いエメラルドグリーン。Fe(OH)₂の「緑白」と色味がリンクしている！' },
+        { id: 'so_fe3', cat: 'solution', visual: 'solution', formula: 'Fe³⁺ (aq)', name: '鉄(III)イオン水溶液', reaction: 'FeCl₃ を水に溶かす', color: '黄褐', hex: '#d97706', hex2: '#f59e0b', family: 'brown_dark', distractors: ['淡緑', '血赤', '赤褐'], tip: '酸化数が+2→+3に上がると淡緑→黄褐（サビ寄り）へ変化する。' },
+        { id: 'so_fescn', cat: 'solution', visual: 'solution', formula: '[Fe(SCN)]²⁺', name: 'チオシアナト鉄(III)錯イオン', reaction: 'Fe³⁺ + SCN⁻ → [Fe(SCN)]²⁺', color: '血赤', hex: '#b91c1c', hex2: '#ef4444', family: 'red', distractors: ['濃青', '黄褐', '赤紫'], tip: 'Fe³⁺だけの超高感度な検出反応（Fe²⁺は反応しない）。ドラマの血のりトリックでも有名！' },
+        { id: 'so_cro4', cat: 'solution', visual: 'solution', formula: 'CrO₄²⁻ (aq)', name: 'クロム酸イオン', reaction: '塩基性条件下で安定', color: '黄', hex: '#facc15', hex2: '#fef08a', family: 'yellow', distractors: ['橙赤', '緑', '赤褐'], tip: '「塩基で黄（き）、酸で橙（とう）」。2CrO₄²⁻(黄) + 2H⁺ ⇄ Cr₂O₇²⁻(橙赤) + H₂O の平衡は鉄板！' },
+        { id: 'so_cr2o7', cat: 'solution', visual: 'solution', formula: 'Cr₂O₇²⁻ (aq)', name: '二クロム酸イオン', reaction: '酸性条件下で安定（強力な酸化剤）', color: '橙赤', hex: '#ea580c', hex2: '#fb923c', family: 'yellow', distractors: ['黄', '赤紫', '緑'], tip: '酸性でCrO₄²⁻が2分子縮合して橙赤色に。酸化剤として働くと緑色のCr³⁺に変化する！' },
+        { id: 'so_cr3', cat: 'solution', visual: 'solution', formula: 'Cr³⁺ (aq)', name: 'クロム(III)イオン水溶液', reaction: 'Cr₂O₇²⁻ が酸性で還元される', color: '緑', hex: '#16a34a', hex2: '#4ade80', family: 'green', distractors: ['橙赤', '黄', '淡緑'], tip: '二クロム酸イオン(橙赤)が還元されたあとの色。飲酒検知器の色の変化（橙→緑）がこれ！' },
+        { id: 'so_mno4', cat: 'solution', visual: 'solution', formula: 'MnO₄⁻ (aq)', name: '過マンガン酸イオン', reaction: 'KMnO₄ を水に溶かす（強力な酸化剤）', color: '赤紫', hex: '#9333ea', hex2: '#c084fc', family: 'blue', distractors: ['青紫', '橙赤', '血赤'], tip: '1滴でビーカー全体が染まる強烈な赤紫色。酸性で還元されるとほぼ無色(淡桃)のMn²⁺に！' },
+        { id: 'so_mn2', cat: 'solution', visual: 'solution', formula: 'Mn²⁺ (aq)', name: 'マンガン(II)イオン水溶液', reaction: 'MnO₄⁻ が硫酸酸性で還元される', color: '淡桃', hex: '#f9a8d4', hex2: '#fce7f3', family: 'red', distractors: ['赤紫', '淡緑', '黄褐'], tip: '薄いとほぼ無色に見えるほどの極淡い桃色。酸化還元滴定で指示薬がいらない理由！' },
+        { id: 'so_co2', cat: 'solution', visual: 'solution', formula: 'Co²⁺ (aq)', name: 'コバルト(II)イオン水溶液', reaction: '塩化コバルト紙に水をつける', color: '淡赤', hex: '#fb7185', hex2: '#fecdd3', family: 'red', distractors: ['青', '緑', '淡桃'], tip: '塩化コバルト紙は乾燥で「青」、水を吸うと「淡赤（桃）」に変わる！水の検出反応の定番。' },
+        { id: 'so_ni2', cat: 'solution', visual: 'solution', formula: 'Ni²⁺ (aq)', name: 'ニッケル(II)イオン水溶液', reaction: 'NiSO₄ などを水に溶かす', color: '緑', hex: '#22c55e', hex2: '#86efac', family: 'green', distractors: ['青', '淡緑', '黄褐'], tip: 'Fe²⁺(淡緑)より濃い、鮮やかなエメラルドグリーン。' },
+        { id: 'so_agnh3', cat: 'solution', visual: 'solution', formula: '[Ag(NH₃)₂]⁺ / [Zn(NH₃)₄]²⁺', name: '銀・亜鉛のアンミン錯イオン', reaction: 'Ag₂O や Zn(OH)₂ に過剰 NH₃水', color: '無色', hex: '#e2e8f0', hex2: '#f8fafc', family: 'white', distractors: ['深青', '白', '淡黄'], tip: '超頻出トラップ！銅の[Cu(NH₃)₄]²⁺は深青だが、Ag⁺とZn²⁺の錯イオンは「無色透明」！' },
+        { id: 'so_amylose', cat: 'solution', visual: 'solution', formula: 'アミロース + ヨウ素液', name: 'ヨウ素デンプン反応（直鎖）', reaction: 'I₂ (KI水溶液) + アミロース（枝分かれなし）', color: '濃青', hex: '#1e3a8a', hex2: '#3b82f6', family: 'blue', distractors: ['赤紫', '赤褐', '無色'], tip: '枝分かれのない長いらせん構造にI₃⁻が規則正しく入り込み「濃青（青紫）」に発色！加熱するとほどけて消色する。' },
+        { id: 'so_amylopectin', cat: 'solution', visual: 'solution', formula: 'アミロペクチン + ヨウ素液', name: 'ヨウ素デンプン反応（枝分かれ）', reaction: 'I₂ (KI水溶液) + アミロペクチン（枝分かれ多）', color: '赤紫', hex: '#9333ea', hex2: '#c084fc', family: 'blue', distractors: ['濃青', '赤褐', '青紫'], tip: '枝分かれが多くらせん部分が短いため、アミロース(濃青)より赤みが強い「赤紫色」になる！' },
+        { id: 'so_glycogen', cat: 'solution', visual: 'solution', formula: 'グリコーゲン + ヨウ素液', name: 'ヨウ素反応（動物デンプン）', reaction: 'I₂ (KI水溶液) + グリコーゲン（枝分かれ非常に多）', color: '赤褐', hex: '#9a3412', hex2: '#ea580c', family: 'brown_dark', distractors: ['濃青', '赤紫', '無色'], tip: '枝分かれが極めて多くらせんがさらに短いため「赤褐色」に！鎖が短くなるほど 濃青→赤紫→赤褐→無色（セルロースは発色せず）と変化。' },
+        { id: 'so_fe3_fecn6', cat: 'solution', tier: 'titech', visual: 'solution', formula: 'Fe³⁺ + [Fe(CN)₆]³⁻', name: '鉄(III)イオン＋赤血塩', reaction: 'Fe³⁺ に K₃[Fe(CN)₆] 水溶液を加える', color: '褐', hex: '#78350f', hex2: '#b45309', family: 'brown_dark', distractors: ['濃青', '血赤', '青白'], tip: '科学大超頻出トラップ！Fe³⁺＋赤血塩は沈殿を生じず「褐色溶液」になるだけ！' },
+        { id: 'so_fecn6_4', cat: 'solution', tier: 'titech', visual: 'solution', formula: '[Fe(CN)₆]⁴⁻ (aq)', name: 'ヘキサシアノ鉄(II)酸イオン（黄血塩）', reaction: 'K₄[Fe(CN)₆] を水に溶かす', color: '淡黄', hex: '#fef08a', hex2: '#fde047', family: 'yellow', distractors: ['濃青', '赤褐', '無色'], tip: '「黄血塩」の水溶液は淡黄色。ここにFe³⁺を加えると濃青色沈殿（ベルリン青）が生じる！' },
+        { id: 'so_fecn6_3', cat: 'solution', tier: 'titech', visual: 'solution', formula: '[Fe(CN)₆]³⁻ (aq)', name: 'ヘキサシアノ鉄(III)酸イオン（赤血塩）', reaction: 'K₃[Fe(CN)₆] を水に溶かす', color: '黄', hex: '#facc15', hex2: '#fef08a', family: 'yellow', distractors: ['血赤', '濃青', '赤褐'], tip: '結晶は暗赤色（赤血塩）だが、水溶液は「黄色」！Fe²⁺を加えると濃青色沈殿を生じる。' },
+        { id: 'so_i2_aq', cat: 'solution', tier: 'titech', visual: 'solution', formula: 'I₂ の KI 水溶液 (I₃⁻)', name: 'ヨウ素ヨウ化カリウム水溶液', reaction: 'I₂ + I⁻ ⇄ I₃⁻（水層）', color: '褐', hex: '#78350f', hex2: '#b45309', family: 'brown_dark', distractors: ['赤紫', '黒紫', '青紫'], tip: '水には溶けにくいI₂もKI水溶液にはI₃⁻として溶け「褐色」に！無極性溶媒中の赤紫と対比。' },
+        { id: 'so_i2_hex', cat: 'solution', tier: 'titech', visual: 'solution', formula: 'I₂ のヘキサン溶液', name: 'ヨウ素の無極性溶媒抽出', reaction: 'I₂ をヘキサン・四塩化炭素に溶かす', color: '赤紫', hex: '#9333ea', hex2: '#c084fc', family: 'blue', distractors: ['褐', '黄', '青紫'], tip: '分液漏斗での抽出実験の定番！I₂分子のまま無極性溶媒に移ると鮮やかな「赤紫色」になる。' },
+        { id: 'so_hno3_light', cat: 'solution', tier: 'titech', visual: 'solution', formula: '光分解した濃硝酸', name: '濃硝酸の帯色（NO₂溶解）', reaction: '4HNO₃ → 4NO₂ + 2H₂O + O₂', color: '黄', hex: '#fde047', hex2: '#facc15', family: 'yellow', distractors: ['無色', '赤褐', '淡青'], tip: '本来は無色だが、光で分解して生じた赤褐色のNO₂が溶け込むため「黄色」に帯色！褐色びんで遮光保存。' },
+
+        // --- 気体・単体・酸化物 (14) ---
+        { id: 'gs_f2', cat: 'gas_solid', visual: 'gas', formula: 'F₂ (気体)', name: 'フッ素', reaction: '常温常圧の単体気体', color: '淡黄', hex: '#fef08a', hex2: '#fde047', family: 'yellow', distractors: ['黄緑', '無色', '淡青'], tip: 'ハロゲン単体は下に行くほど色が濃くなる：F₂(淡黄) → Cl₂(黄緑) → Br₂(赤褐) → I₂(黒紫)！' },
+        { id: 'gs_cl2', cat: 'gas_solid', visual: 'gas', formula: 'Cl₂ (気体)', name: '塩素', reaction: 'MnO₂ + 4HCl (加熱) などで発生', color: '黄緑', hex: '#a3e635', hex2: '#d9f99d', family: 'green', distractors: ['淡黄', '赤褐', '淡青'], tip: 'プールの消毒の臭いのする黄緑色の有毒気体。空気より重く、下方置換で捕集。' },
+        { id: 'gs_br2', cat: 'gas_solid', visual: 'solution', formula: 'Br₂ (液体)', name: '臭素', reaction: '常温常圧の単体（液体）', color: '赤褐', hex: '#9a3412', hex2: '#ea580c', family: 'brown_dark', distractors: ['黒紫', '黄緑', '褐'], tip: '非金属元素で唯一、常温常圧で「赤褐色の液体」！揮発性が高く赤褐色の蒸気も出す。' },
+        { id: 'gs_i2', cat: 'gas_solid', visual: 'solid', formula: 'I₂ (固体)', name: 'ヨウ素', reaction: '常温常圧の単体（昇華性固体）', color: '黒紫', hex: '#4c1d95', hex2: '#7c3aed', family: 'blue', distractors: ['赤褐', '黒', '青紫'], tip: '金属光沢のある黒紫色の固体。加熱すると液体にならず一気に紫色の気体へ昇華！' },
+        { id: 'gs_no2', cat: 'gas_solid', visual: 'gas', formula: 'NO₂ (気体)', name: '二酸化窒素', reaction: 'Cu + 濃HNO₃ → NO₂↑', color: '赤褐', hex: '#c2410c', hex2: '#fb923c', family: 'brown_dark', distractors: ['無色', '黄緑', '淡青'], tip: '刺激臭のある赤褐色気体。冷やすと2分子がくっついて無色のN₂O₄になる平衡反応も超頻出。' },
+        { id: 'gs_no', cat: 'gas_solid', visual: 'gas', formula: 'NO (気体)', name: '一酸化窒素', reaction: 'Cu + 希HNO₃ → NO↑', color: '無色', hex: '#e2e8f0', hex2: '#f8fafc', family: 'white', distractors: ['赤褐', '淡青', '淡黄'], tip: '発生直後は「無色」だが、空気(O₂)に触れた瞬間、即座に酸化されて赤褐色のNO₂に変わる！' },
+        { id: 'gs_o3', cat: 'gas_solid', visual: 'gas', formula: 'O₃ (気体)', name: 'オゾン', reaction: 'O₂ 中で無声放電', color: '淡青', hex: '#7dd3fc', hex2: '#e0f2fe', family: 'blue', distractors: ['無色', '淡黄', '黄緑'], tip: '特異臭のある淡青色気体。湿ったKIデンプン紙を青紫に変える強い酸化力をもつ。' },
+        { id: 'gs_cu2o', cat: 'gas_solid', visual: 'solid', formula: 'Cu₂O (固体)', name: '酸化銅(I)', reaction: 'フェーリング液 + 還元糖（加熱）', color: '赤', hex: '#dc2626', hex2: '#f87171', family: 'red', distractors: ['黒', '赤褐', '青白'], tip: 'フェーリング反応の赤色沈殿！CuO(黒)と1文字違いの超頻出ペア。' },
+        { id: 'gs_cuo', cat: 'gas_solid', visual: 'solid', formula: 'CuO (固体)', name: '酸化銅(II)', reaction: 'Cu を空気中で加熱 / Cu(OH)₂ を加熱', color: '黒', hex: '#1e293b', hex2: '#475569', family: 'brown_dark', distractors: ['赤', '赤褐', '青'], tip: '10円玉をバーナーで炙ると黒くなるのがCuO。Cu₂O(赤)と絶対混同しないこと！' },
+        { id: 'gs_fe2o3', cat: 'gas_solid', visual: 'solid', formula: 'Fe₂O₃ (固体)', name: '酸化鉄(III)', reaction: '赤鉄鉱・赤さびの主成分', color: '赤褐', hex: '#9a3412', hex2: '#c2410c', family: 'brown_dark', distractors: ['黒', '黄褐', '赤'], tip: '「赤鉄鉱（ベンガラ）」。Fe(OH)₃と同じ赤褐色グループで覚えるとスッキリ！' },
+        { id: 'gs_fe3o4', cat: 'gas_solid', visual: 'solid', formula: 'Fe₃O₄ (固体)', name: '四酸化三鉄', reaction: '磁鉄鉱・黒さび（鉄を高温水蒸気と反応）', color: '黒', hex: '#0f172a', hex2: '#334155', family: 'brown_dark', distractors: ['赤褐', '褐', '緑白'], tip: '「磁鉄鉱・黒さび」。砂鉄の正体で磁石にくっつく！Fe₂O₃(赤褐)との対比が鉄板。' },
+        { id: 'gs_pbo2', cat: 'gas_solid', visual: 'solid', formula: 'PbO₂ (固体)', name: '酸化鉛(IV)', reaction: '鉛蓄電池の正極活物質', color: '褐', hex: '#713f12', hex2: '#a16207', family: 'brown_dark', distractors: ['黒', '白', '黄'], tip: '鉛蓄電池の正極板（褐色）。放電が進むと両極とも白色のPbSO₄に変化する。' },
+        { id: 'gs_s', cat: 'gas_solid', visual: 'solid', formula: 'S (単体)', name: '硫黄（斜方・単斜）', reaction: '火山地帯に産出する単体結晶', color: '黄', hex: '#facc15', hex2: '#fef08a', family: 'yellow', distractors: ['白', '褐', '黄緑'], tip: '斜方硫黄・単斜硫黄は鮮やかな黄色。高温から急冷したゴム状硫黄は褐色〜黒褐色になる。' },
+        { id: 'gs_cu', cat: 'gas_solid', visual: 'solid', formula: 'Cu (単体)', name: '銅（単体金属）', reaction: '常温常圧の金属単体', color: '赤褐', hex: '#b45309', hex2: '#f59e0b', family: 'brown_dark', distractors: ['黒', '青緑', '赤'], tip: 'ほとんどの金属は銀白色だが、有色金属は銅(赤褐)と金(黄)の2つだけ！' },
+        { id: 'gs_cuso4_anh', cat: 'gas_solid', tier: 'titech', visual: 'solid', formula: 'CuSO₄ (無水塩)', name: '無水硫酸銅(II)', reaction: 'CuSO₄·5H₂O(青) を加熱して脱水', color: '白', hex: '#f8fafc', hex2: '#cbd5e1', family: 'white', distractors: ['青', '青白', '黒'], tip: '水に触れると即座に青色のCuSO₄·5H₂Oに変化！有機・無機を問わず「水の検出」の鉄板。' },
+        { id: 'gs_cocl2_anh', cat: 'gas_solid', tier: 'titech', visual: 'solid', formula: 'CoCl₂ (無水塩)', name: '無水塩化コバルト(II)', reaction: '乾燥させた塩化コバルト紙', color: '青', hex: '#2563eb', hex2: '#60a5fa', family: 'blue', distractors: ['淡赤', '白', '緑'], tip: '乾燥時は「青」、水を吸うと「淡赤（桃）」のCoCl₂·6H₂Oへ！CuSO₄(白→青)と変化方向を混同しないこと！' },
+        { id: 'gs_pbo', cat: 'gas_solid', tier: 'titech', visual: 'solid', formula: 'PbO (固体)', name: '酸化鉛(II)（リサージ）', reaction: '鉛の酸化物3兄弟（酸化数 +2）', color: '黄', hex: '#eab308', hex2: '#fef08a', family: 'yellow', distractors: ['褐', '赤橙', '白'], tip: '鉛の酸化物3兄弟：PbO(黄) → Pb₃O₄(赤橙) → PbO₂(褐)！酸化数が上がるほど色が濃くなる。' },
+        { id: 'gs_pb3o4', cat: 'gas_solid', tier: 'titech', visual: 'solid', formula: 'Pb₃O₄ (固体)', name: '四酸化三鉛（鉛丹）', reaction: '鉛の酸化物3兄弟（2PbO·PbO₂）', color: '赤橙', hex: '#ea580c', hex2: '#fb923c', family: 'yellow', distractors: ['黄', '褐', '黒'], tip: '「鉛丹（えんたん）」と呼ばれる鮮やかな赤橙色。鉄橋などのさび止め塗料に使われる。' },
+        { id: 'gs_hgo', cat: 'gas_solid', tier: 'titech', visual: 'solid', formula: 'HgO (固体)', name: '酸化水銀(II)', reaction: '2HgO → 2Hg + O₂（加熱分解）', color: '赤', hex: '#dc2626', hex2: '#f87171', family: 'red', distractors: ['黒', '白', '褐'], tip: '赤色（微粉末は黄色）の固体。加熱すると銀白色の液体水銀HgとO₂に分解する歴史的反応！' },
+        { id: 'gs_p_white', cat: 'gas_solid', tier: 'titech', visual: 'solid', formula: '黄リン (P₄)', name: 'リンの同素体（正四面体分子）', reaction: '自然発火を防ぐため水中に保存', color: '淡黄', hex: '#fef08a', hex2: '#fde047', family: 'yellow', distractors: ['赤褐', '白', '黒'], tip: '猛毒で空気中で自然発火するため「水中保存」。赤リン(赤褐・マッチ箱の側面)との対比が超頻出！' },
+        { id: 'gs_p_red', cat: 'gas_solid', tier: 'titech', visual: 'solid', formula: '赤リン (Pₙ)', name: 'リンの同素体（網目状高分子）', reaction: '黄リンを空気を断って加熱', color: '赤褐', hex: '#9a3412', hex2: '#dc2626', family: 'brown_dark', distractors: ['淡黄', '黒', '黄'], tip: '黄リンと違って毒性ほぼなし＆自然発火しない安定な同素体。マッチ箱の側薬に使われる赤褐色粉末！' }
+      ];
+
+      const CAT_META = {
+        flame: { label: '炎色反応', icon: '🔥', total: 7 },
+        precipitate: { label: '沈殿', icon: '🧪', total: 31 },
+        solution: { label: '水溶液・錯イオン', icon: '💧', total: 22 },
+        gas_solid: { label: '気体・単体・酸化物', icon: '💨', total: 21 }
+      };
+
+      const COLOR_SWATCH_MAP = {
+        '赤': '#ef4444', '紅': '#be123c', '橙赤': '#f97316', '黄': '#facc15', '淡黄': '#fef08a',
+        '黄緑': '#84cc16', '緑': '#16a34a', '淡緑': '#86efac', '緑白': '#bbf7d0', '青緑': '#14b8a6',
+        '青': '#38bdf8', '青白': '#60a5fa', '深青': '#1d4ed8', '濃青': '#1e3a8a', '淡青': '#7dd3fc',
+        '青紫': '#4338ca', '赤紫': '#9333ea', '黒紫': '#4c1d95', '血赤': '#b91c1c', '淡赤': '#fb7185',
+        '淡桃': '#f9a8d4', '赤褐': '#9a3412', '褐': '#78350f', '黄褐': '#d97706', '黒': '#1e293b',
+        '白': '#f8fafc', '無色': '#e2e8f0', '灰緑': '#6b8e78', '黒褐': '#3f2e21', '赤橙': '#ea580c'
+      };
+
+      // ============================================================
+      // 2. PERSISTENT STATE (localStorage safe)
+      // ============================================================
+      const STORAGE_KEY = 'inorganic_color_lab_v1';
+      function loadProgress() {
+        const fallback = { bestRushScore: 0, muted: false, hideChoices: false, savedSession: null, stats: {} };
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return {
+            bestRushScore: Number(parsed.bestRushScore) || 0,
+            muted: Boolean(parsed.muted),
+            hideChoices: Boolean(parsed.hideChoices),
+            savedSession: parsed.savedSession && typeof parsed.savedSession === 'object' ? parsed.savedSession : null,
+            stats: parsed.stats && typeof parsed.stats === 'object' ? parsed.stats : {}
+          };
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        } catch (e) {
+          // Ignore storage quota or sandbox restrictions
+        }
+      }
+
+      let progress = loadProgress();
+
+      function getItemStat(id) {
+        if (!progress.stats[id]) {
+          progress.stats[id] = { correct: 0, wrong: 0, streak: 0, weak: false };
+        }
+        return progress.stats[id];
+      }
+
+      function isMastered(id) {
+        const s = progress.stats[id];
+        return Boolean(s && s.streak >= 2 && !s.weak);
+      }
+
+      // ============================================================
+      // 3. WEB AUDIO SYNTHESIZER (NO EXTERNAL FILES)
+      // ============================================================
+      let audioCtx = null;
+      function ensureAudio() {
+        if (progress.muted) return null;
+        try {
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            audioCtx = new AC();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          return audioCtx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playTone(freq, duration, type = 'sine', vol = 0.12, delay = 0) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      const PENTATONIC = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.5];
+      function sfxCorrect(combo) {
+        const idx = Math.min(combo - 1, PENTATONIC.length - 1);
+        const f = PENTATONIC[Math.max(0, idx)];
+        playTone(f, 0.16, 'triangle', 0.14, 0);
+        playTone(f * 1.5, 0.2, 'sine', 0.1, 0.06);
+      }
+      function sfxFever() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.12, i * 0.055));
+      }
+      function sfxWrong() {
+        playTone(190, 0.18, 'sawtooth', 0.09, 0);
+        playTone(145, 0.24, 'sawtooth', 0.09, 0.09);
+      }
+      function sfxPop() {
+        playTone(420, 0.06, 'sine', 0.06, 0);
+      }
+
+      // ============================================================
+      // 4. CHEMICAL FORMULA HTML FORMATTER
+      // ============================================================
+      function formatFormulaHTML(str) {
+        // Convert subscripts (digits after element/paren) and superscripts cleanly
+        return str
+          .replace(/₂/g, '<sub>2</sub>')
+          .replace(/₃/g, '<sub>3</sub>')
+          .replace(/₄/g, '<sub>4</sub>')
+          .replace(/₆/g, '<sub>6</sub>')
+          .replace(/₇/g, '<sub>7</sub>')
+          .replace(/²⁺/g, '<sup>2+</sup>')
+          .replace(/³⁺/g, '<sup>3+</sup>')
+          .replace(/²⁻/g, '<sup>2-</sup>')
+          .replace(/³⁻/g, '<sup>3-</sup>')
+          .replace(/⁴⁻/g, '<sup>4-</sup>')
+          .replace(/⁺/g, '<sup>+</sup>')
+          .replace(/⁻/g, '<sup>-</sup>');
+      }
+
+      // ============================================================
+      // 5. ANIMATED CHEMISTRY LAB CANVAS ENGINE
+      // ============================================================
+      class LabCanvasRenderer {
+        constructor(canvasEl) {
+          this.canvas = canvasEl;
+          this.ctx = canvasEl.getContext('2d');
+          this.rafId = null;
+          this.t = 0;
+          this.scene = {
+            visual: 'solution',
+            revealed: false,
+            hex: '#38bdf8',
+            hex2: '#0284c7',
+            colorName: '',
+            fever: false
+          };
+          this.particles = [];
+          this.floatTexts = [];
+          this.sediment = 0;
+          this.resize();
+        }
+
+        resize() {
+          const rect = this.canvas.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          this.canvas.width = Math.round(rect.width * dpr);
+          this.canvas.height = Math.round(rect.height * dpr);
+          this.w = rect.width;
+          this.h = rect.height;
+          this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        setScene(item, revealed, fever = false) {
+          this.scene = {
+            visual: item.visual,
+            revealed,
+            hex: item.hex,
+            hex2: item.hex2 || item.hex,
+            colorName: item.color,
+            fever
+          };
+          this.sediment = revealed ? 0.25 : 0;
+          this.particles = [];
+          if (revealed) this.spawnBurst(item.hex, 18);
+        }
+
+        reveal(item, isCorrect, textPopup) {
+          this.scene.revealed = true;
+          this.scene.hex = item.hex;
+          this.scene.hex2 = item.hex2 || item.hex;
+          this.scene.colorName = item.color;
+          this.sediment = 0.15;
+          this.spawnBurst(isCorrect ? item.hex : '#fb7185', isCorrect ? 28 : 14);
+          if (textPopup) {
+            this.floatTexts.push({
+              text: textPopup,
+              x: (this.w || 300) * 0.5,
+              y: (this.h || 180) * 0.42,
+              vy: -1.1,
+              alpha: 1,
+              color: isCorrect ? '#fde047' : '#fda4af'
+            });
+          }
+        }
+
+        spawnBurst(color, count) {
+          const cx = (this.w || 300) * 0.5;
+          const cy = (this.h || 180) * 0.52;
+          for (let i = 0; i < count; i++) {
+            const ang = Math.random() * Math.PI * 2;
+            const spd = 1.2 + Math.random() * 3.8;
+            this.particles.push({
+              x: cx + (Math.random() - 0.5) * 30,
+              y: cy + (Math.random() - 0.5) * 20,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd - 0.8,
+              r: 2 + Math.random() * 3.5,
+              life: 1,
+              color
+            });
+          }
+        }
+
+        start() {
+          if (this.rafId) cancelAnimationFrame(this.rafId);
+          const loop = () => {
+            this.t += 0.035;
+            this.draw();
+            this.rafId = requestAnimationFrame(loop);
+          };
+          this.rafId = requestAnimationFrame(loop);
+        }
+
+        stop() {
+          if (this.rafId) {
+            cancelAnimationFrame(this.rafId);
+            this.rafId = null;
+          }
+        }
+
+        draw() {
+          const ctx = this.ctx;
+          const w = this.w;
+          const h = this.h;
+          if (!w || !h) return;
+
+          ctx.clearRect(0, 0, w, h);
+
+          // Subtle lab grid background
+          ctx.save();
+          ctx.strokeStyle = this.scene.fever ? 'rgba(250, 204, 21, 0.08)' : 'rgba(148, 163, 184, 0.06)';
+          ctx.lineWidth = 1;
+          for (let x = 24; x < w; x += 28) {
+            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+          }
+          for (let y = 24; y < h; y += 28) {
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+          }
+          ctx.restore();
+
+          // Lab bench line
+          const benchY = h - 22;
+          ctx.fillStyle = 'rgba(30, 41, 59, 0.75)';
+          ctx.fillRect(0, benchY, w, 22);
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
+          ctx.beginPath(); ctx.moveTo(0, benchY); ctx.lineTo(w, benchY); ctx.stroke();
+
+          const cx = w * 0.5;
+          const activeColor = this.scene.revealed ? this.scene.hex : '#475569';
+          const activeColor2 = this.scene.revealed ? this.scene.hex2 : '#94a3b8';
+
+          // Ambient radial glow behind apparatus
+          if (this.scene.revealed) {
+            const glow = ctx.createRadialGradient(cx, h * 0.52, 8, cx, h * 0.52, 95);
+            glow.addColorStop(0, activeColor + '55');
+            glow.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = glow;
+            ctx.fillRect(0, 0, w, h);
+          }
+
+          if (this.scene.visual === 'flame') {
+            this.drawFlame(ctx, cx, benchY, activeColor, activeColor2);
+          } else if (this.scene.visual === 'precipitate') {
+            this.drawPrecipitate(ctx, cx, benchY, activeColor, activeColor2);
+          } else if (this.scene.visual === 'gas') {
+            this.drawGasJar(ctx, cx, benchY, activeColor, activeColor2);
+          } else if (this.scene.visual === 'solid') {
+            this.drawCrystalDish(ctx, cx, benchY, activeColor, activeColor2);
+          } else {
+            this.drawFlask(ctx, cx, benchY, activeColor, activeColor2);
+          }
+
+          // Mystery "?" badge when unrevealed
+          if (!this.scene.revealed) {
+            ctx.save();
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+            ctx.beginPath();
+            ctx.arc(cx, h * 0.5, 22, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.fillStyle = '#38bdf8';
+            ctx.font = '900 22px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('?', cx, h * 0.5 + 1);
+            ctx.restore();
+          }
+
+          // Update & draw burst particles
+          for (let i = this.particles.length - 1; i >= 0; i--) {
+            const p = this.particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.06;
+            p.life -= 0.028;
+            if (p.life <= 0) {
+              this.particles.splice(i, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = p.life;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // Floating score popups
+          for (let i = this.floatTexts.length - 1; i >= 0; i--) {
+            const ft = this.floatTexts[i];
+            ft.y += ft.vy;
+            ft.alpha -= 0.022;
+            if (ft.alpha <= 0) {
+              this.floatTexts.splice(i, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = ft.alpha;
+            ctx.font = '900 16px Inter, Noto Sans JP, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = ft.color;
+            ctx.shadowColor = 'rgba(0,0,0,0.8)';
+            ctx.shadowBlur = 6;
+            ctx.fillText(ft.text, ft.x, ft.y);
+            ctx.restore();
+          }
+        }
+
+        drawFlame(ctx, cx, benchY, c1, c2) {
+          // Burner base
+          ctx.fillStyle = '#334155';
+          ctx.fillRect(cx - 26, benchY - 10, 52, 10);
+          ctx.fillStyle = '#64748b';
+          ctx.fillRect(cx - 9, benchY - 56, 18, 46);
+          ctx.fillStyle = '#94a3b8';
+          ctx.fillRect(cx - 11, benchY - 59, 22, 5);
+
+          const baseY = benchY - 59;
+          const sway = Math.sin(this.t * 3.1) * 5;
+          const flick = Math.cos(this.t * 4.7) * 6;
+          const flameH = this.scene.revealed ? 96 + flick : 64 + flick * 0.5;
+          const flameW = this.scene.revealed ? 34 : 20;
+
+          // Outer flame
+          const grad = ctx.createLinearGradient(cx, baseY, cx, baseY - flameH);
+          grad.addColorStop(0, this.scene.revealed ? c1 : '#38bdf8');
+          grad.addColorStop(0.55, this.scene.revealed ? c1 : '#60a5fa');
+          grad.addColorStop(1, this.scene.revealed ? c2 + 'aa' : 'rgba(147,197,253,0.15)');
+
+          ctx.save();
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(cx - flameW * 0.45, baseY);
+          ctx.quadraticCurveTo(cx - flameW, baseY - flameH * 0.45, cx + sway, baseY - flameH);
+          ctx.quadraticCurveTo(cx + flameW, baseY - flameH * 0.45, cx + flameW * 0.45, baseY);
+          ctx.closePath();
+          ctx.fill();
+
+          // Inner core
+          ctx.fillStyle = this.scene.revealed ? c2 : '#bae6fd';
+          ctx.globalAlpha = 0.85;
+          ctx.beginPath();
+          ctx.moveTo(cx - flameW * 0.22, baseY);
+          ctx.quadraticCurveTo(cx - flameW * 0.42, baseY - flameH * 0.3, cx + sway * 0.4, baseY - flameH * 0.55);
+          ctx.quadraticCurveTo(cx + flameW * 0.42, baseY - flameH * 0.3, cx + flameW * 0.22, baseY);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        drawPrecipitate(ctx, cx, benchY, c1, c2) {
+          const bw = 92;
+          const bh = 112;
+          const bx = cx - bw / 2;
+          const by = benchY - bh;
+
+          // Clear water body
+          ctx.save();
+          ctx.fillStyle = 'rgba(148, 163, 184, 0.14)';
+          ctx.fillRect(bx + 4, by + 26, bw - 8, bh - 30);
+
+          if (this.scene.revealed) {
+            this.sediment = Math.min(1, this.sediment + 0.035);
+            const sedH = 34 * this.sediment;
+
+            // Settled precipitate mound
+            const grad = ctx.createLinearGradient(cx, benchY - sedH - 6, cx, benchY - 4);
+            grad.addColorStop(0, c2);
+            grad.addColorStop(1, c1);
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.moveTo(bx + 4, benchY - 4);
+            ctx.lineTo(bx + 4, benchY - sedH);
+            ctx.quadraticCurveTo(cx, benchY - sedH - 12, bx + bw - 4, benchY - sedH);
+            ctx.lineTo(bx + bw - 4, benchY - 4);
+            ctx.closePath();
+            ctx.fill();
+
+            // Falling precipitate flakes
+            ctx.fillStyle = c1;
+            for (let i = 0; i < 16; i++) {
+              const px = bx + 12 + ((i * 37) % (bw - 24));
+              const py = by + 32 + ((this.t * 28 + i * 19) % (bh - 42));
+              ctx.globalAlpha = 0.85;
+              ctx.beginPath();
+              ctx.arc(px + Math.sin(this.t + i) * 2, py, 2.4, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          ctx.restore();
+
+          // Beaker glass outline
+          ctx.save();
+          ctx.strokeStyle = 'rgba(226, 232, 240, 0.72)';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(bx - 5, by);
+          ctx.lineTo(bx, by + 6);
+          ctx.lineTo(bx, benchY - 6);
+          ctx.quadraticCurveTo(bx, benchY, bx + 8, benchY);
+          ctx.lineTo(bx + bw - 8, benchY);
+          ctx.quadraticCurveTo(bx + bw, benchY, bx + bw, benchY - 6);
+          ctx.lineTo(bx + bw, by + 6);
+          ctx.lineTo(bx + bw + 5, by);
+          ctx.stroke();
+
+          // Graduation ticks
+          ctx.strokeStyle = 'rgba(226, 232, 240, 0.32)';
+          ctx.lineWidth = 1.2;
+          for (let g = 1; g <= 3; g++) {
+            const gy = benchY - g * 24;
+            ctx.beginPath(); ctx.moveTo(bx + 8, gy); ctx.lineTo(bx + 20, gy); ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        drawFlask(ctx, cx, benchY, c1, c2) {
+          const topY = benchY - 120;
+          const neckBottom = benchY - 82;
+          const bottomW = 104;
+
+          ctx.save();
+          // Clip inside conical flask
+          ctx.beginPath();
+          ctx.moveTo(cx - 15, topY);
+          ctx.lineTo(cx - 15, neckBottom);
+          ctx.lineTo(cx - bottomW / 2, benchY - 8);
+          ctx.quadraticCurveTo(cx - bottomW / 2, benchY, cx - bottomW / 2 + 10, benchY);
+          ctx.lineTo(cx + bottomW / 2 - 10, benchY);
+          ctx.quadraticCurveTo(cx + bottomW / 2, benchY, cx + bottomW / 2, benchY - 8);
+          ctx.lineTo(cx + 15, neckBottom);
+          ctx.lineTo(cx + 15, topY);
+          ctx.closePath();
+          ctx.clip();
+
+          // Liquid wave
+          const liqY = benchY - 56;
+          const grad = ctx.createLinearGradient(cx, liqY, cx, benchY);
+          if (this.scene.revealed && this.scene.colorName === '無色') {
+            grad.addColorStop(0, 'rgba(226, 232, 240, 0.25)');
+            grad.addColorStop(1, 'rgba(148, 163, 184, 0.18)');
+          } else {
+            grad.addColorStop(0, c2);
+            grad.addColorStop(1, c1);
+          }
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(cx - bottomW, benchY);
+          for (let x = -bottomW; x <= bottomW; x += 8) {
+            const wy = liqY + Math.sin(this.t * 2.4 + x * 0.06) * 3.5;
+            ctx.lineTo(cx + x, wy);
+          }
+          ctx.lineTo(cx + bottomW, benchY);
+          ctx.closePath();
+          ctx.fill();
+
+          // Rising bubbles
+          ctx.fillStyle = 'rgba(255,255,255,0.45)';
+          for (let i = 0; i < 8; i++) {
+            const bx = cx - 28 + ((i * 19) % 56);
+            const by = benchY - 8 - ((this.t * 24 + i * 17) % 44);
+            ctx.beginPath();
+            ctx.arc(bx, by, 2 + (i % 2), 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+
+          // Flask outline
+          ctx.save();
+          ctx.strokeStyle = 'rgba(226, 232, 240, 0.78)';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(cx - 19, topY);
+          ctx.lineTo(cx - 15, topY + 4);
+          ctx.lineTo(cx - 15, neckBottom);
+          ctx.lineTo(cx - bottomW / 2, benchY - 8);
+          ctx.quadraticCurveTo(cx - bottomW / 2, benchY, cx - bottomW / 2 + 10, benchY);
+          ctx.lineTo(cx + bottomW / 2 - 10, benchY);
+          ctx.quadraticCurveTo(cx + bottomW / 2, benchY, cx + bottomW / 2, benchY - 8);
+          ctx.lineTo(cx + 15, neckBottom);
+          ctx.lineTo(cx + 15, topY + 4);
+          ctx.lineTo(cx + 19, topY);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        drawGasJar(ctx, cx, benchY, c1, c2) {
+          const jw = 78;
+          const jh = 108;
+          const jx = cx - jw / 2;
+          const jy = benchY - jh;
+
+          // Billowing vapor clouds inside jar
+          ctx.save();
+          ctx.beginPath();
+          ctx.roundRect(jx + 3, jy + 10, jw - 6, jh - 12, 8);
+          ctx.clip();
+
+          if (this.scene.revealed) {
+            const isColorless = this.scene.colorName === '無色';
+            for (let i = 0; i < 7; i++) {
+              const px = cx + Math.sin(this.t * 1.1 + i * 1.4) * 18;
+              const py = jy + 26 + i * 11 + Math.cos(this.t * 1.3 + i) * 5;
+              const rad = 24 + (i % 3) * 6;
+              const g = ctx.createRadialGradient(px, py, 2, px, py, rad);
+              if (isColorless) {
+                g.addColorStop(0, 'rgba(226, 232, 240, 0.16)');
+                g.addColorStop(1, 'rgba(226, 232, 240, 0)');
+              } else {
+                g.addColorStop(0, c1 + 'aa');
+                g.addColorStop(0.6, c2 + '55');
+                g.addColorStop(1, 'rgba(0,0,0,0)');
+              }
+              ctx.fillStyle = g;
+              ctx.beginPath();
+              ctx.arc(px, py, rad, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          ctx.restore();
+
+          // Stopper + Jar outline
+          ctx.save();
+          ctx.fillStyle = '#475569';
+          ctx.fillRect(cx - 22, jy - 8, 44, 12);
+          ctx.strokeStyle = 'rgba(226, 232, 240, 0.78)';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.roundRect(jx, jy + 4, jw, jh - 4, 10);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        drawCrystalDish(ctx, cx, benchY, c1, c2) {
+          // Watch glass dish
+          ctx.save();
+          ctx.strokeStyle = 'rgba(226, 232, 240, 0.75)';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(cx - 64, benchY - 18);
+          ctx.quadraticCurveTo(cx, benchY + 6, cx + 64, benchY - 18);
+          ctx.stroke();
+
+          // Crystalline mound
+          const grad = ctx.createLinearGradient(cx - 30, benchY - 72, cx + 30, benchY - 12);
+          grad.addColorStop(0, c2);
+          grad.addColorStop(1, c1);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(cx - 46, benchY - 16);
+          ctx.lineTo(cx - 24, benchY - 52);
+          ctx.lineTo(cx - 6, benchY - 68);
+          ctx.lineTo(cx + 18, benchY - 56);
+          ctx.lineTo(cx + 44, benchY - 16);
+          ctx.quadraticCurveTo(cx, benchY - 6, cx - 46, benchY - 16);
+          ctx.closePath();
+          ctx.fill();
+
+          // Facet highlights
+          ctx.fillStyle = 'rgba(255,255,255,0.22)';
+          ctx.beginPath();
+          ctx.moveTo(cx - 6, benchY - 68);
+          ctx.lineTo(cx + 4, benchY - 22);
+          ctx.lineTo(cx - 24, benchY - 52);
+          ctx.closePath();
+          ctx.fill();
+
+          // Twinkle sparkle
+          if (this.scene.revealed) {
+            const sp = 0.5 + 0.5 * Math.sin(this.t * 4);
+            ctx.fillStyle = `rgba(255,255,255,${0.3 + sp * 0.7})`;
+            const sx = cx + 10;
+            const sy = benchY - 54;
+            ctx.beginPath();
+            ctx.arc(sx, sy, 3.2 * sp + 1, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+
+      // ============================================================
+      // 6. DOM REFERENCES & APP STATE
+      // ============================================================
+      const views = {
+        hub: document.getElementById('viewHub'),
+        game: document.getElementById('viewGame'),
+        study: document.getElementById('viewStudy'),
+        result: document.getElementById('viewResult'),
+        dex: document.getElementById('viewDex'),
+        stats: document.getElementById('viewStats')
+      };
+
+      const labRenderer = new LabCanvasRenderer(document.getElementById('labCanvas'));
+      const studyRenderer = new LabCanvasRenderer(document.getElementById('studyCanvas'));
+      const dexRenderer = new LabCanvasRenderer(document.getElementById('dexCanvas'));
+
+      const appState = {
+        tab: 'hub',
+        selectedCat: 'all',
+        selectedDir: 'mix',
+        customCount: '20',
+        dexCat: 'all',
+        dexFamily: 'all',
+        dexQuery: '',
+        dexActiveItem: null
+      };
+
+      const study = {
+        active: false,
+        deck: [],
+        index: 0,
+        revealed: false,
+        autoReveal: false,
+        sessionKnown: 0
+      };
+
+      const game = {
+        active: false,
+        paused: false,
+        mode: 'rush', // 'rush' | 'survival' | 'weak' | 'custom'
+        pool: [],
+        queue: [],
+        currentItem: null,
+        currentDir: 'toColor', // 'toColor' | 'toFormula'
+        choices: [],
+        choicesRevealed: true,
+        answered: false,
+        score: 0,
+        combo: 0,
+        maxCombo: 0,
+        correctCount: 0,
+        totalAnswered: 0,
+        lives: 3,
+        timeLeft: 60.0,
+        timerId: null,
+        autoNextId: null,
+        mistakes: [],
+        targetCount: 10
+      };
+
+      // ============================================================
+      // 7. HELPERS & UI UPDATES
+      // ============================================================
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+      }
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function updateHeaderAndHub() {
+        const mastered = ITEMS.filter(it => isMastered(it.id)).length;
+        const weakCount = ITEMS.filter(it => getItemStat(it.id).weak).length;
+        document.getElementById('headerMasteryText').textContent = `習得 ${mastered}/${ITEMS.length}`;
+        document.getElementById('hubBestScore').textContent = progress.bestRushScore.toLocaleString();
+        document.getElementById('hubWeakBadge').textContent = weakCount > 0 ? `弱点 ${weakCount}件` : '未習得を優先';
+
+        document.getElementById('soundOnIcon').classList.toggle('hidden', progress.muted);
+        document.getElementById('soundOffIcon').classList.toggle('hidden', !progress.muted);
+
+        // Category chips styling
+        document.querySelectorAll('.cat-chip').forEach(btn => {
+          const active = btn.dataset.cat === appState.selectedCat;
+          btn.className = active
+            ? 'cat-chip px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-cyan-500/20 border-cyan-400 text-cyan-200'
+            : 'cat-chip px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-slate-900/70 border-slate-700/70 text-slate-300 hover:border-slate-500';
+        });
+
+        // Direction buttons styling
+        document.querySelectorAll('.dir-btn').forEach(btn => {
+          const active = btn.dataset.dir === appState.selectedDir;
+          btn.className = active
+            ? 'dir-btn px-2.5 py-1 rounded-lg text-xs font-bold transition bg-cyan-500 text-slate-950'
+            : 'dir-btn px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white';
+        });
+
+        // Custom question count buttons styling
+        document.querySelectorAll('.ccount-btn').forEach(btn => {
+          const active = btn.dataset.count === appState.customCount;
+          btn.className = active
+            ? 'ccount-btn py-1.5 rounded-lg text-xs font-black border transition bg-sky-500/25 border-sky-400 text-sky-200'
+            : 'ccount-btn py-1.5 rounded-lg text-xs font-bold border transition bg-slate-900/75 border-slate-700/70 text-slate-400 hover:text-slate-200';
+        });
+
+        // Resume banner
+        const banner = document.getElementById('resumeBanner');
+        const ss = progress.savedSession;
+        if (ss && ss.type) {
+          banner.classList.remove('hidden');
+          const desc = document.getElementById('resumeBannerDesc');
+          if (ss.type === 'study') {
+            desc.textContent = `覚えるモード（${(ss.index || 0) + 1}/${(ss.deckIds || []).length}枚目・覚えた ${ss.sessionKnown || 0}）`;
+          } else {
+            const labels = { rush: '調合ラッシュ', survival: 'サバイバル検証', weak: '弱点スナイプ', custom: 'マイペース演習' };
+            const extra = ss.mode === 'rush'
+              ? `残り ${Number(ss.timeLeft || 0).toFixed(1)}秒`
+              : (ss.mode === 'survival' ? `ライフ ${ss.lives}/3` : `${(ss.totalAnswered || 0) + 1}/${ss.targetCount}問目`);
+            desc.textContent = `${labels[ss.mode] || '演習'}（${extra}・スコア ${Number(ss.score || 0).toLocaleString()}）`;
+          }
+        } else {
+          banner.classList.add('hidden');
+        }
+      }
+
+      function switchView(viewName) {
+        Object.entries(views).forEach(([k, el]) => {
+          el.classList.toggle('hidden', k !== viewName);
+        });
+        if (viewName === 'game') {
+          labRenderer.resize();
+          labRenderer.start();
+        } else {
+          labRenderer.stop();
+        }
+        if (viewName === 'study') {
+          studyRenderer.resize();
+          studyRenderer.start();
+        } else {
+          studyRenderer.stop();
+          study.active = false;
+        }
+
+        // Bottom nav highlight
+        const activeTab = (viewName === 'dex' || viewName === 'stats') ? viewName : 'hub';
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          const isCur = btn.dataset.tab === activeTab;
+          btn.classList.toggle('text-cyan-400', isCur);
+          btn.classList.toggle('text-slate-400', !isCur);
+        });
+
+        if (viewName === 'hub') updateHeaderAndHub();
+        if (viewName === 'dex') renderDex();
+        if (viewName === 'stats') renderStats();
+      }
+
+      // ============================================================
+      // 8. GAME ENGINE
+      // ============================================================
+      function stopGameTimers() {
+        if (game.timerId) {
+          clearInterval(game.timerId);
+          game.timerId = null;
+        }
+        if (game.autoNextId) {
+          clearTimeout(game.autoNextId);
+          game.autoNextId = null;
+        }
+      }
+
+      function buildPool(mode, customIds = null) {
+        if (customIds && customIds.length > 0) {
+          return ITEMS.filter(it => customIds.includes(it.id));
+        }
+        let base;
+        if (appState.selectedCat === 'all') {
+          base = ITEMS.slice();
+        } else if (appState.selectedCat === 'titech') {
+          base = ITEMS.filter(it => it.tier === 'titech');
+        } else if (appState.selectedCat === 'weak') {
+          base = ITEMS.filter(it => getItemStat(it.id).weak);
+        } else {
+          base = ITEMS.filter(it => it.cat === appState.selectedCat);
+        }
+
+        if (mode === 'weak') {
+          const weaks = base.filter(it => getItemStat(it.id).weak);
+          const unmastered = base.filter(it => !getItemStat(it.id).weak && !isMastered(it.id));
+          const rest = base.filter(it => isMastered(it.id));
+          const ordered = [...shuffle(weaks), ...shuffle(unmastered), ...shuffle(rest)];
+          return ordered.slice(0, Math.min(10, ordered.length));
+        }
+        if (mode === 'custom') {
+          const shuffled = shuffle(base);
+          if (appState.customCount === 'all') return shuffled;
+          const n = Math.min(Number(appState.customCount) || 20, shuffled.length);
+          return shuffled.slice(0, n);
+        }
+        return shuffle(base);
+      }
+
+      function startGame(mode, customIds = null) {
+        ensureAudio();
+        stopGameTimers();
+        const pool = buildPool(mode, customIds);
+        if (!pool.length) {
+          showToast('出題できる物質がありません');
+          return;
+        }
+
+        game.active = true;
+        game.paused = false;
+        game.mode = mode;
+        game.pool = pool;
+        game.queue = shuffle(pool);
+        game.score = 0;
+        game.combo = 0;
+        game.maxCombo = 0;
+        game.correctCount = 0;
+        game.totalAnswered = 0;
+        game.lives = 3;
+        game.timeLeft = 60.0;
+        game.mistakes = [];
+        game.targetCount = (mode === 'weak' || mode === 'custom') ? pool.length : 0;
+
+        configureGameHUD(mode);
+        switchView('game');
+        updateHUD();
+        loadNextQuestion();
+        startRushTimerIfNeeded();
+      }
+
+      function configureGameHUD(mode) {
+        const isFixedCount = mode === 'weak' || mode === 'custom';
+        document.getElementById('hudTimerWrap').classList.toggle('hidden', mode !== 'rush');
+        document.getElementById('hudLivesWrap').classList.toggle('hidden', mode !== 'survival');
+        document.getElementById('hudLivesWrap').classList.toggle('flex', mode === 'survival');
+        document.getElementById('hudProgressWrap').classList.toggle('hidden', !isFixedCount);
+        document.getElementById('hudProgressWrap').classList.toggle('flex', isFixedCount);
+
+        const hideBtn = document.getElementById('hideChoicesToggleBtn');
+        hideBtn.classList.toggle('hidden', mode === 'rush');
+        updateHideChoicesBtn();
+      }
+
+      function updateHideChoicesBtn() {
+        const btn = document.getElementById('hideChoicesToggleBtn');
+        btn.className = (game.mode === 'rush' ? 'hidden ' : '') + (progress.hideChoices
+          ? 'px-2.5 py-1.5 rounded-xl text-[11px] font-black border transition bg-cyan-500/20 border-cyan-400 text-cyan-200'
+          : 'px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition bg-slate-800 border-slate-700 text-slate-300 hover:border-slate-500');
+        btn.textContent = progress.hideChoices ? '🙈 選択肢隠す ON' : '🙈 選択肢隠す OFF';
+      }
+
+      function applyChoicesVisibility() {
+        const shouldHide = game.mode !== 'rush' && progress.hideChoices && !game.choicesRevealed && !game.answered;
+        document.getElementById('revealChoicesWrap').classList.toggle('hidden', !shouldHide);
+        document.getElementById('choicesGrid').classList.toggle('hidden', shouldHide);
+      }
+
+      function revealChoicesNow() {
+        if (!game.active || game.paused || game.choicesRevealed) return;
+        game.choicesRevealed = true;
+        applyChoicesVisibility();
+        sfxPop();
+      }
+
+      function startRushTimerIfNeeded() {
+        if (game.timerId) {
+          clearInterval(game.timerId);
+          game.timerId = null;
+        }
+        if (game.mode !== 'rush') return;
+        document.getElementById('hudTimer').textContent = game.timeLeft.toFixed(1);
+        let last = performance.now();
+        game.timerId = setInterval(() => {
+          if (!game.active) return;
+          const now = performance.now();
+          if (game.paused) {
+            last = now;
+            return;
+          }
+          const dt = (now - last) / 1000;
+          last = now;
+          game.timeLeft = Math.max(0, game.timeLeft - dt);
+          document.getElementById('hudTimer').textContent = game.timeLeft.toFixed(1);
+          if (game.timeLeft <= 10) {
+            document.getElementById('hudTimer').className = 'text-base sm:text-lg font-black tabular-nums text-rose-400';
+          } else {
+            document.getElementById('hudTimer').className = 'text-base sm:text-lg font-black tabular-nums text-cyan-300';
+          }
+          if (game.timeLeft <= 0) {
+            finishGame();
+          }
+        }, 100);
+      }
+
+      function openPauseModal() {
+        if (!game.active) return;
+        game.paused = true;
+        clearTimeout(game.autoNextId);
+        document.getElementById('pauseModal').classList.remove('hidden');
+      }
+
+      function resumeFromPauseModal() {
+        document.getElementById('pauseModal').classList.add('hidden');
+        game.paused = false;
+        if (game.mode === 'rush' && game.answered) {
+          loadNextQuestion();
+        }
+      }
+
+      function saveAndQuitGame() {
+        const remainingQueueIds = game.queue.map(it => it.id);
+        // If current question wasn't answered yet, put it back at front of queue on resume
+        if (game.currentItem && !game.answered) {
+          remainingQueueIds.unshift(game.currentItem.id);
+        }
+        progress.savedSession = {
+          type: 'game',
+          mode: game.mode,
+          poolIds: game.pool.map(it => it.id),
+          queueIds: remainingQueueIds,
+          score: game.score,
+          combo: game.combo,
+          maxCombo: game.maxCombo,
+          correctCount: game.correctCount,
+          totalAnswered: game.totalAnswered,
+          lives: game.lives,
+          timeLeft: game.timeLeft,
+          mistakeIds: game.mistakes.map(m => m.id),
+          targetCount: game.targetCount
+        };
+        saveProgress();
+        document.getElementById('pauseModal').classList.add('hidden');
+        stopGameTimers();
+        game.active = false;
+        game.paused = false;
+        switchView('hub');
+        showToast('中断して途中保存しました');
+      }
+
+      function discardAndQuitGame() {
+        document.getElementById('pauseModal').classList.add('hidden');
+        stopGameTimers();
+        game.active = false;
+        game.paused = false;
+        switchView('hub');
+      }
+
+      function saveAndQuitStudy() {
+        if (study.deck.length > 0) {
+          progress.savedSession = {
+            type: 'study',
+            deckIds: study.deck.map(it => it.id),
+            index: study.index,
+            autoReveal: study.autoReveal,
+            sessionKnown: study.sessionKnown
+          };
+          saveProgress();
+          showToast('覚えるモードを途中保存しました');
+        }
+        switchView('hub');
+      }
+
+      function resumeSavedSession() {
+        const ss = progress.savedSession;
+        if (!ss || !ss.type) return;
+        ensureAudio();
+        stopGameTimers();
+
+        if (ss.type === 'study') {
+          const deck = (ss.deckIds || []).map(id => ITEMS.find(it => it.id === id)).filter(Boolean);
+          if (!deck.length) {
+            progress.savedSession = null;
+            saveProgress();
+            updateHeaderAndHub();
+            return;
+          }
+          progress.savedSession = null;
+          saveProgress();
+          study.deck = deck;
+          study.index = Math.min(ss.index || 0, deck.length - 1);
+          study.autoReveal = Boolean(ss.autoReveal);
+          study.sessionKnown = Number(ss.sessionKnown) || 0;
+          study.active = true;
+          switchView('study');
+          renderStudyCard();
+          showToast('覚えるモードを再開しました');
+          return;
+        }
+
+        // Resume game session
+        const pool = (ss.poolIds || []).map(id => ITEMS.find(it => it.id === id)).filter(Boolean);
+        const queue = (ss.queueIds || []).map(id => ITEMS.find(it => it.id === id)).filter(Boolean);
+        if (!pool.length) {
+          progress.savedSession = null;
+          saveProgress();
+          updateHeaderAndHub();
+          return;
+        }
+        progress.savedSession = null;
+        saveProgress();
+
+        game.active = true;
+        game.paused = false;
+        game.mode = ss.mode || 'custom';
+        game.pool = pool;
+        game.queue = queue.length ? queue : shuffle(pool);
+        game.score = Number(ss.score) || 0;
+        game.combo = Number(ss.combo) || 0;
+        game.maxCombo = Number(ss.maxCombo) || 0;
+        game.correctCount = Number(ss.correctCount) || 0;
+        game.totalAnswered = Number(ss.totalAnswered) || 0;
+        game.lives = Number(ss.lives) || 3;
+        game.timeLeft = Number(ss.timeLeft) || 60.0;
+        game.mistakes = (ss.mistakeIds || []).map(id => ITEMS.find(it => it.id === id)).filter(Boolean);
+        game.targetCount = Number(ss.targetCount) || 0;
+
+        configureGameHUD(game.mode);
+        switchView('game');
+        updateHUD();
+        loadNextQuestion();
+        startRushTimerIfNeeded();
+        showToast('中断したところから再開しました');
+      }
+
+      function updateHUD() {
+        document.getElementById('hudScore').textContent = game.score.toLocaleString();
+        const comboEl = document.getElementById('hudComboBadge');
+        if (game.combo >= 2) {
+          comboEl.textContent = `${game.combo} COMBO`;
+          comboEl.classList.remove('hidden');
+        } else {
+          comboEl.classList.add('hidden');
+        }
+
+        const isFever = game.combo >= 5;
+        document.getElementById('feverTag').classList.toggle('hidden', !isFever);
+        document.getElementById('stageCard').classList.toggle('fever-glow', isFever);
+
+        if (game.mode === 'survival') {
+          const hearts = [];
+          for (let i = 0; i < 3; i++) {
+            hearts.push(i < game.lives ? '❤️' : '🖤');
+          }
+          document.getElementById('hudLivesWrap').textContent = hearts.join('');
+        }
+        if (game.mode === 'weak' || game.mode === 'custom') {
+          const cur = Math.min(game.totalAnswered + 1, game.targetCount);
+          document.getElementById('hudProgress').textContent = `${cur}/${game.targetCount}`;
+        }
+      }
+
+      function pickQuestionDirection() {
+        if (appState.selectedDir === 'toColor') return 'toColor';
+        if (appState.selectedDir === 'toFormula') return 'toFormula';
+        return Math.random() < 0.62 ? 'toColor' : 'toFormula';
+      }
+
+      function buildChoices(item, dir) {
+        if (dir === 'toColor') {
+          // Use curated exam distractors so choices are genuinely educational
+          const dist = item.distractors.slice(0, 3);
+          const allColors = [item.color, ...dist];
+          return shuffle(allColors).map(c => ({
+            label: c,
+            isCorrect: c === item.color,
+            swatch: COLOR_SWATCH_MAP[c] || '#94a3b8'
+          }));
+        } else {
+          // Color -> Formula: pick 3 other items from same category (if possible) with DIFFERENT color
+          let candidates = ITEMS.filter(it => it.id !== item.id && it.color !== item.color && it.cat === item.cat);
+          if (candidates.length < 3) {
+            candidates = ITEMS.filter(it => it.id !== item.id && it.color !== item.color);
+          }
+          const picked = shuffle(candidates).slice(0, 3);
+          return shuffle([item, ...picked]).map(it => ({
+            label: it.formula,
+            sub: it.name,
+            isCorrect: it.id === item.id,
+            swatch: null
+          }));
+        }
+      }
+
+      function loadNextQuestion() {
+        if (!game.active) return;
+        clearTimeout(game.autoNextId);
+
+        if ((game.mode === 'weak' || game.mode === 'custom') && game.totalAnswered >= game.targetCount) {
+          finishGame();
+          return;
+        }
+
+        if (game.queue.length === 0) {
+          game.queue = shuffle(game.pool);
+        }
+
+        const item = game.queue.shift();
+        const dir = pickQuestionDirection();
+        game.currentItem = item;
+        game.currentDir = dir;
+        game.choices = buildChoices(item, dir);
+        game.answered = false;
+        game.choicesRevealed = (game.mode === 'rush' || !progress.hideChoices);
+
+        // Update canvas scene
+        const isFever = game.combo >= 5;
+        labRenderer.setScene(item, dir === 'toFormula', isFever);
+
+        // Prompt UI
+        const catInfo = CAT_META[item.cat];
+        document.getElementById('qCategoryTag').textContent = `${catInfo.icon} ${catInfo.label}`;
+        document.getElementById('qDirectionTag').textContent = dir === 'toColor' ? '物質 → 色' : '色 → 物質';
+
+        if (dir === 'toColor') {
+          document.getElementById('qSubLabel').textContent = item.name;
+          document.getElementById('qMainPrompt').innerHTML = formatFormulaHTML(item.formula);
+          document.getElementById('qHintText').textContent = item.reaction;
+        } else {
+          document.getElementById('qSubLabel').textContent = 'この発色を示す物質はどれ？';
+          document.getElementById('qMainPrompt').innerHTML = `<span class="inline-flex items-center gap-2"><span class="w-4 h-4 rounded-full border border-white/40 inline-block" style="background:${item.hex}"></span>${item.color}</span>`;
+          document.getElementById('qHintText').textContent = `ヒント：${catInfo.label}`;
+        }
+
+        // Render choices
+        const grid = document.getElementById('choicesGrid');
+        grid.innerHTML = '';
+        game.choices.forEach((ch, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.idx = String(idx);
+          btn.className = 'choice-btn glass rounded-2xl p-3.5 text-left flex items-center gap-2.5 border-slate-700/80 hover:border-cyan-400/60 hover:bg-slate-800/80';
+
+          if (ch.swatch) {
+            btn.innerHTML = `
+              <span class="w-7 h-7 rounded-full border-2 border-white/30 shadow-inner shrink-0" style="background:${ch.swatch}"></span>
+              <span class="font-extrabold text-base text-white flex-1">${ch.label}</span>
+              <span class="hidden sm:inline text-[10px] font-bold text-slate-500">${idx + 1}</span>
+            `;
+          } else {
+            btn.innerHTML = `
+              <div class="flex-1 min-w-0">
+                <div class="chem-formula font-black text-base text-white truncate">${formatFormulaHTML(ch.label)}</div>
+                <div class="text-[11px] text-slate-400 truncate">${ch.sub}</div>
+              </div>
+              <span class="hidden sm:inline text-[10px] font-bold text-slate-500">${idx + 1}</span>
+            `;
+          }
+          btn.addEventListener('click', () => handleAnswer(idx));
+          grid.appendChild(btn);
+        });
+
+        document.getElementById('feedbackBox').classList.add('hidden');
+        document.getElementById('dontKnowWrap').classList.toggle('hidden', game.mode === 'rush');
+        applyChoicesVisibility();
+        updateHUD();
+        sfxPop();
+      }
+
+      function handleAnswer(idx, isDontKnow = false) {
+        if (!game.active || game.paused || game.answered) return;
+        if (!isDontKnow && !game.choicesRevealed) return;
+        game.answered = true;
+        game.choicesRevealed = true;
+        applyChoicesVisibility();
+        game.totalAnswered += 1;
+
+        const item = game.currentItem;
+        const chosen = isDontKnow ? null : game.choices[idx];
+        const isCorrect = Boolean(chosen && chosen.isCorrect);
+        const stat = getItemStat(item.id);
+
+        // Lock & highlight buttons
+        document.querySelectorAll('#choicesGrid button').forEach((btn, i) => {
+          btn.disabled = true;
+          const c = game.choices[i];
+          if (c.isCorrect) {
+            btn.classList.add('border-emerald-400', 'bg-emerald-500/20');
+          } else if (!isDontKnow && i === idx) {
+            btn.classList.add('border-rose-400', 'bg-rose-500/20');
+          } else {
+            btn.classList.add('opacity-45');
+          }
+        });
+        document.getElementById('dontKnowWrap').classList.add('hidden');
+
+        if (isCorrect) {
+          game.correctCount += 1;
+          game.combo += 1;
+          game.maxCombo = Math.max(game.maxCombo, game.combo);
+
+          const mult = game.combo >= 5 ? 4 : game.combo >= 3 ? 2 : 1;
+          const gained = 100 * mult;
+          game.score += gained;
+
+          stat.correct += 1;
+          stat.streak += 1;
+          if (stat.streak >= 2) stat.weak = false;
+
+          let popup = `+${gained}`;
+          if (game.mode === 'rush' && game.combo > 0 && game.combo % 5 === 0) {
+            game.timeLeft = Math.min(99.9, game.timeLeft + 2.0);
+            popup = `FEVER! +2秒`;
+            sfxFever();
+          } else {
+            sfxCorrect(game.combo);
+          }
+          labRenderer.reveal(item, true, popup);
+        } else {
+          game.combo = 0;
+          stat.wrong += 1;
+          stat.streak = 0;
+          stat.weak = true;
+          if (!game.mistakes.some(m => m.id === item.id)) {
+            game.mistakes.push(item);
+          }
+
+          if (game.mode === 'survival') {
+            game.lives = Math.max(0, game.lives - 1);
+          }
+
+          const stageCard = document.getElementById('stageCard');
+          stageCard.classList.remove('animate-shake');
+          void stageCard.offsetWidth;
+          stageCard.classList.add('animate-shake');
+
+          sfxWrong();
+          labRenderer.reveal(item, false, isDontKnow ? '確認！' : 'MISS');
+        }
+
+        saveProgress();
+        updateHUD();
+
+        // Next step behavior
+        if (game.mode === 'rush') {
+          // Fast arcade pacing: auto-advance quickly, slightly longer on miss to see real color
+          game.autoNextId = setTimeout(() => {
+            if (game.active) loadNextQuestion();
+          }, isCorrect ? 420 : 950);
+        } else {
+          // Survival & Weak Snipe: show rich explanation drawer
+          const fb = document.getElementById('feedbackBox');
+          const badge = document.getElementById('fbStatusBadge');
+          badge.textContent = isCorrect ? '正解！' : (isDontKnow ? '解説' : '不正解');
+          badge.className = isCorrect
+            ? 'px-2.5 py-0.5 rounded-lg text-xs font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
+            : 'px-2.5 py-0.5 rounded-lg text-xs font-black bg-rose-500/20 text-rose-300 border border-rose-400/40';
+
+          document.getElementById('fbAnswerTitle').innerHTML = `${formatFormulaHTML(item.formula)} <span class="text-xs font-normal text-slate-400">${item.name}</span>`;
+          document.getElementById('fbColorDot').style.background = item.hex;
+          document.getElementById('fbColorName').textContent = item.color;
+          document.getElementById('fbTipText').textContent = item.tip;
+
+          const nextBtn = document.getElementById('nextQuestionBtn');
+          if (game.mode === 'survival' && game.lives <= 0) {
+            nextBtn.textContent = '結果を見る →';
+          } else if ((game.mode === 'weak' || game.mode === 'custom') && game.totalAnswered >= game.targetCount) {
+            nextBtn.textContent = '結果を見る →';
+          } else {
+            nextBtn.textContent = '次の問題へ →';
+          }
+          updateFeedbackWeakBtn(item);
+          fb.classList.remove('hidden');
+          requestAnimationFrame(() => {
+            fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
+        }
+      }
+
+      function updateFeedbackWeakBtn(item) {
+        const st = getItemStat(item.id);
+        const btn = document.getElementById('fbToggleWeakBtn');
+        if (st.weak) {
+          btn.textContent = '⚠️ 弱点登録中（解除）';
+          btn.className = 'px-3 py-2 rounded-xl text-xs font-bold border bg-rose-500/20 border-rose-400/50 text-rose-200 transition';
+        } else {
+          btn.textContent = '＋ 弱点に登録';
+          btn.className = 'px-3 py-2 rounded-xl text-xs font-bold border bg-slate-800 border-slate-600 text-slate-200 hover:border-cyan-400 transition';
+        }
+      }
+
+      function finishGame() {
+        stopGameTimers();
+        game.active = false;
+        game.paused = false;
+        document.getElementById('pauseModal').classList.add('hidden');
+
+        if (game.mode === 'rush' && game.score > progress.bestRushScore) {
+          progress.bestRushScore = game.score;
+          saveProgress();
+        }
+
+        const acc = game.totalAnswered > 0
+          ? Math.round((game.correctCount / game.totalAnswered) * 100)
+          : 0;
+
+        const rank = acc >= 95 && game.correctCount >= 8 ? 'S'
+          : acc >= 80 ? 'A'
+          : acc >= 60 ? 'B'
+          : 'C';
+
+        const rankStyles = {
+          S: 'bg-gradient-to-br from-amber-300 via-yellow-400 to-orange-500 text-slate-950',
+          A: 'bg-gradient-to-br from-cyan-400 to-blue-600 text-white',
+          B: 'bg-gradient-to-br from-emerald-400 to-teal-600 text-slate-950',
+          C: 'bg-gradient-to-br from-slate-600 to-slate-700 text-white'
+        };
+
+        const rankEl = document.getElementById('resRankBadge');
+        rankEl.className = `inline-flex items-center justify-center w-16 h-16 rounded-2xl text-3xl font-black mx-auto shadow-xl ${rankStyles[rank]}`;
+        rankEl.textContent = rank;
+
+        const modeTitles = {
+          rush: '調合ラッシュ (60s)',
+          survival: 'サバイバル検証',
+          weak: '弱点スナイプ',
+          custom: `マイペース演習 (${game.targetCount}問・時間無制限)`
+        };
+        document.getElementById('resModeLabel').textContent = modeTitles[game.mode];
+        document.getElementById('resTitle').textContent = rank === 'S' ? '完璧な錬金術師！' : rank === 'A' ? '素晴らしい精度！' : '実験完了！';
+        document.getElementById('resScore').textContent = game.score.toLocaleString();
+        document.getElementById('resAccuracy').textContent = `${acc}%`;
+        document.getElementById('resMaxCombo').textContent = String(game.maxCombo);
+
+        const weakBtn = document.getElementById('resultWeakBtn');
+        const mistakesCard = document.getElementById('resMistakesCard');
+        const mistakesList = document.getElementById('resMistakesList');
+
+        if (game.mistakes.length > 0) {
+          weakBtn.classList.remove('hidden');
+          mistakesCard.classList.remove('hidden');
+          mistakesList.innerHTML = game.mistakes.map(it => `
+            <div class="rounded-xl bg-slate-900/80 border border-slate-700/70 p-3 flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full border border-white/30 shrink-0 mt-0.5" style="background:${it.hex}"></span>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="chem-formula font-black text-sm text-white">${formatFormulaHTML(it.formula)} <span class="text-xs font-normal text-slate-400">${it.name}</span></span>
+                  <span class="text-xs font-extrabold text-cyan-300 shrink-0">${it.color}</span>
+                </div>
+                <p class="text-xs text-slate-300 mt-1 leading-relaxed">${it.tip}</p>
+              </div>
+            </div>
+          `).join('');
+        } else {
+          weakBtn.classList.add('hidden');
+          mistakesCard.classList.add('hidden');
+        }
+
+        updateHeaderAndHub();
+        switchView('result');
+      }
+
+      // ============================================================
+      // 8B. VISUAL STUDY MODE ENGINE (覚えるモード)
+      // ============================================================
+      function startStudyMode() {
+        ensureAudio();
+        stopGameTimers();
+        game.active = false;
+
+        let base;
+        if (appState.selectedCat === 'all') {
+          base = ITEMS.slice();
+        } else if (appState.selectedCat === 'titech') {
+          base = ITEMS.filter(it => it.tier === 'titech');
+        } else if (appState.selectedCat === 'weak') {
+          base = ITEMS.filter(it => getItemStat(it.id).weak);
+        } else {
+          base = ITEMS.filter(it => it.cat === appState.selectedCat);
+        }
+        if (!base.length) {
+          showToast('該当する物質がありません（弱点が0件です）');
+          return;
+        }
+
+        // Prioritize weak & unmastered items first, then mastered
+        const weaks = base.filter(it => getItemStat(it.id).weak);
+        const unmastered = base.filter(it => !getItemStat(it.id).weak && !isMastered(it.id));
+        const mastered = base.filter(it => isMastered(it.id));
+        study.deck = [...weaks, ...unmastered, ...mastered];
+        study.index = 0;
+        study.sessionKnown = 0;
+        study.active = true;
+
+        switchView('study');
+        renderStudyCard();
+      }
+
+      function updateStudyAutoRevealBtn() {
+        const btn = document.getElementById('studyAutoRevealBtn');
+        btn.className = study.autoReveal
+          ? 'px-2.5 py-1.5 rounded-xl text-[11px] font-black border transition bg-violet-500/25 border-violet-400 text-violet-200'
+          : 'px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition bg-slate-800 border-slate-700 text-slate-300 hover:border-slate-500';
+        btn.textContent = study.autoReveal ? '👁️ 最初から発色 ON' : '👁️ 最初から発色 OFF';
+      }
+
+      function renderStudyCard() {
+        if (!study.deck.length) return;
+        const item = study.deck[study.index];
+        const st = getItemStat(item.id);
+        const catInfo = CAT_META[item.cat];
+
+        study.revealed = study.autoReveal;
+        updateStudyAutoRevealBtn();
+
+        document.getElementById('studyProgressText').textContent = `${study.index + 1} / ${study.deck.length}`;
+        document.getElementById('studyMasteredCount').textContent = `覚えた ${study.sessionKnown}`;
+        document.getElementById('studyCatTag').textContent = `${catInfo.icon} ${catInfo.label}`;
+        document.getElementById('studyWeakTag').classList.toggle('hidden', !st.weak);
+
+        document.getElementById('studySubName').textContent = item.name;
+        document.getElementById('studyFormula').innerHTML = formatFormulaHTML(item.formula);
+        document.getElementById('studyReaction').textContent = item.reaction;
+
+        document.getElementById('studyOverlayDot').style.background = item.hex;
+        document.getElementById('studyOverlayName').textContent = item.color;
+        document.getElementById('studyAnsDot').style.background = item.hex;
+        document.getElementById('studyAnsColor').textContent = item.color;
+        document.getElementById('studyAnsTip').textContent = item.tip;
+
+        applyStudyRevealUI(item, false);
+        studyRenderer.setScene(item, study.revealed, false);
+      }
+
+      function applyStudyRevealUI(item, playSound) {
+        document.getElementById('studyRevealWrap').classList.toggle('hidden', study.revealed);
+        document.getElementById('studyAnswerPanel').classList.toggle('hidden', !study.revealed);
+        document.getElementById('studyColorOverlay').classList.toggle('hidden', !study.revealed);
+
+        const card = document.getElementById('studyStageCard');
+        if (study.revealed) {
+          card.style.boxShadow = `0 0 26px ${item.hex}33`;
+          card.style.borderColor = `${item.hex}88`;
+          if (playSound) {
+            studyRenderer.reveal(item, true, item.color);
+            sfxCorrect(2);
+          }
+        } else {
+          card.style.boxShadow = '';
+          card.style.borderColor = '';
+        }
+      }
+
+      function revealStudyCard() {
+        if (!study.active || study.revealed) return;
+        const item = study.deck[study.index];
+        study.revealed = true;
+        applyStudyRevealUI(item, true);
+      }
+
+      function studyMarkKnown() {
+        if (!study.active) return;
+        const item = study.deck[study.index];
+        const st = getItemStat(item.id);
+        st.correct += 1;
+        st.streak = Math.max(2, st.streak + 1);
+        st.weak = false;
+        study.sessionKnown += 1;
+        saveProgress();
+        updateHeaderAndHub();
+        sfxCorrect(4);
+
+        if (study.index < study.deck.length - 1) {
+          study.index += 1;
+          renderStudyCard();
+        } else {
+          showToast('このセットをすべて確認しました！');
+          switchView('hub');
+        }
+      }
+
+      function studyMarkAgain() {
+        if (!study.active) return;
+        const item = study.deck[study.index];
+        const st = getItemStat(item.id);
+        st.weak = true;
+        st.streak = 0;
+        saveProgress();
+        updateHeaderAndHub();
+        sfxPop();
+
+        // Re-insert 3 cards ahead (or at end) for spaced repetition inside session
+        const insertAt = Math.min(study.index + 4, study.deck.length);
+        study.deck.splice(insertAt, 0, item);
+        showToast('弱点に登録し、あとで再出題します');
+
+        if (study.index < study.deck.length - 1) {
+          study.index += 1;
+          renderStudyCard();
+        }
+      }
+
+      // ============================================================
+      // 9. COLOR DEX (図鑑)
+      // ============================================================
+      function renderDex() {
+        const q = appState.dexQuery.trim().toLowerCase();
+        const filtered = ITEMS.filter(it => {
+          if (appState.dexCat === 'weak' && !getItemStat(it.id).weak) return false;
+          if (appState.dexCat === 'titech' && it.tier !== 'titech') return false;
+          if (appState.dexCat !== 'all' && appState.dexCat !== 'weak' && appState.dexCat !== 'titech' && it.cat !== appState.dexCat) return false;
+          if (appState.dexFamily !== 'all' && it.family !== appState.dexFamily) return false;
+          if (q) {
+            const hay = `${it.formula} ${it.name} ${it.color} ${it.reaction} ${it.tip}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        // Update filter button styles
+        document.querySelectorAll('.dcat-btn').forEach(btn => {
+          const active = btn.dataset.dcat === appState.dexCat;
+          btn.className = active
+            ? 'dcat-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold border transition bg-cyan-500/20 border-cyan-400 text-cyan-200'
+            : 'dcat-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold border transition bg-slate-900/70 border-slate-700/70 text-slate-300';
+        });
+        document.querySelectorAll('.cfam-btn').forEach(btn => {
+          const active = btn.dataset.cfamily === appState.dexFamily;
+          btn.className = active
+            ? 'cfam-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition bg-fuchsia-500/25 border-fuchsia-400 text-fuchsia-200'
+            : 'cfam-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition bg-slate-900/70 border-slate-700/70 text-slate-400';
+        });
+
+        document.getElementById('dexCountLabel').textContent = `${filtered.length}件表示中`;
+        const grid = document.getElementById('dexGrid');
+        if (filtered.length === 0) {
+          grid.innerHTML = '<div class="col-span-full text-center py-10 text-sm text-slate-400">条件に一致する物質がありません</div>';
+          return;
+        }
+
+        grid.innerHTML = '';
+        filtered.forEach(it => {
+          const st = getItemStat(it.id);
+          const mastered = isMastered(it.id);
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'glass rounded-2xl p-3.5 text-left flex items-center gap-3 hover:border-cyan-400/60 transition';
+          card.innerHTML = `
+            <span class="w-10 h-10 rounded-xl border-2 border-white/25 shadow-inner shrink-0 flex items-center justify-center text-xs font-black" style="background:${it.hex}; color:${it.family === 'white' || it.family === 'yellow' ? '#0f172a' : '#ffffff'}">
+              ${it.color.slice(0, 2)}
+            </span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="chem-formula font-black text-base text-white truncate">${formatFormulaHTML(it.formula)}</span>
+                ${it.tier === 'titech' ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-violet-500/25 text-violet-200 font-bold shrink-0">科学大</span>' : ''}
+                ${st.weak ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold shrink-0">弱点</span>' : ''}
+                ${mastered ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold shrink-0">★習得</span>' : ''}
+              </div>
+              <div class="text-xs text-slate-400 truncate">${it.name}</div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-xs font-extrabold text-slate-200">${it.color}</div>
+              <div class="text-[10px] text-slate-500">${CAT_META[it.cat].label}</div>
+            </div>
+          `;
+          card.addEventListener('click', () => openDexModal(it));
+          grid.appendChild(card);
+        });
+      }
+
+      function openDexModal(it) {
+        appState.dexActiveItem = it;
+        const modal = document.getElementById('dexModal');
+        modal.classList.remove('hidden');
+
+        document.getElementById('dexModalCat').textContent = `${CAT_META[it.cat].icon} ${CAT_META[it.cat].label}`;
+        document.getElementById('dexModalFormula').innerHTML = formatFormulaHTML(it.formula);
+        document.getElementById('dexModalName').textContent = it.name;
+        document.getElementById('dexModalColorDot').style.background = it.hex;
+        document.getElementById('dexModalColorName').textContent = it.color;
+        document.getElementById('dexModalReaction').textContent = it.reaction;
+        document.getElementById('dexModalTip').textContent = it.tip;
+
+        updateDexModalWeakBtn();
+
+        requestAnimationFrame(() => {
+          dexRenderer.resize();
+          dexRenderer.setScene(it, true, false);
+          dexRenderer.start();
+        });
+      }
+
+      function updateDexModalWeakBtn() {
+        const it = appState.dexActiveItem;
+        if (!it) return;
+        const st = getItemStat(it.id);
+        document.getElementById('dexModalRecord').textContent = `正解 ${st.correct} / ミス ${st.wrong}`;
+        const btn = document.getElementById('dexToggleWeakBtn');
+        if (st.weak) {
+          btn.textContent = '⚠️ 弱点登録中（解除）';
+          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border bg-rose-500/20 border-rose-400/50 text-rose-200 transition';
+        } else {
+          btn.textContent = '＋ 弱点に登録';
+          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border bg-slate-800 border-slate-600 text-slate-200 hover:border-cyan-400 transition';
+        }
+      }
+
+      function closeDexModal() {
+        document.getElementById('dexModal').classList.add('hidden');
+        dexRenderer.stop();
+        appState.dexActiveItem = null;
+      }
+
+      // ============================================================
+      // 10. STATS VIEW & BACKUP
+      // ============================================================
+      function renderStats() {
+        const container = document.getElementById('statsBars');
+        const rows = Object.entries(CAT_META).map(([catKey, meta]) => {
+          const items = ITEMS.filter(it => it.cat === catKey);
+          const mastered = items.filter(it => isMastered(it.id)).length;
+          const weak = items.filter(it => getItemStat(it.id).weak).length;
+          const pct = Math.round((mastered / items.length) * 100);
+          return `
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-slate-200">${meta.icon} ${meta.label}</span>
+                <span class="font-bold text-slate-400">習得 <span class="text-emerald-400">${mastered}</span>/${items.length} ${weak > 0 ? `・<span class="text-rose-400">弱点 ${weak}</span>` : ''}</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-900 overflow-hidden border border-slate-700/60">
+                <div class="h-full rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-300" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        });
+        container.innerHTML = rows.join('');
+      }
+
+      // ============================================================
+      // 11. EVENT LISTENERS
+      // ============================================================
+      document.getElementById('brandBtn').addEventListener('click', () => {
+        stopGameTimers();
+        game.active = false;
+        switchView('hub');
+      });
+
+      document.getElementById('muteBtn').addEventListener('click', () => {
+        progress.muted = !progress.muted;
+        saveProgress();
+        updateHeaderAndHub();
+        showToast(progress.muted ? 'サウンド OFF' : 'サウンド ON');
+      });
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopGameTimers();
+          game.active = false;
+          switchView(btn.dataset.tab);
+        });
+      });
+
+      document.querySelectorAll('.cat-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.selectedCat = btn.dataset.cat;
+          updateHeaderAndHub();
+        });
+      });
+
+      document.querySelectorAll('.dir-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.selectedDir = btn.dataset.dir;
+          updateHeaderAndHub();
+        });
+      });
+
+      document.querySelectorAll('.ccount-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.customCount = btn.dataset.count;
+          updateHeaderAndHub();
+        });
+      });
+
+      document.getElementById('startStudyBtn').addEventListener('click', startStudyMode);
+      document.getElementById('startCustomBtn').addEventListener('click', () => startGame('custom'));
+      document.getElementById('startRushBtn').addEventListener('click', () => startGame('rush'));
+      document.getElementById('startSurvivalBtn').addEventListener('click', () => startGame('survival'));
+      document.getElementById('startWeakBtn').addEventListener('click', () => startGame('weak'));
+
+      // Resume Banner Controls
+      document.getElementById('resumeSessionBtn').addEventListener('click', resumeSavedSession);
+      document.getElementById('discardResumeBtn').addEventListener('click', () => {
+        progress.savedSession = null;
+        saveProgress();
+        updateHeaderAndHub();
+        showToast('中断データを破棄しました');
+      });
+
+      // Pause Modal Controls
+      document.getElementById('pauseResumeBtn').addEventListener('click', resumeFromPauseModal);
+      document.getElementById('pauseSaveQuitBtn').addEventListener('click', saveAndQuitGame);
+      document.getElementById('pauseDiscardQuitBtn').addEventListener('click', discardAndQuitGame);
+
+      // Hide Choices Toggle & Reveal
+      document.getElementById('hideChoicesToggleBtn').addEventListener('click', () => {
+        progress.hideChoices = !progress.hideChoices;
+        saveProgress();
+        updateHideChoicesBtn();
+        if (!game.answered) {
+          game.choicesRevealed = !progress.hideChoices;
+          applyChoicesVisibility();
+        }
+        showToast(progress.hideChoices ? '選択肢を隠すモード ON' : '選択肢を隠すモード OFF');
+      });
+      document.getElementById('revealChoicesBtn').addEventListener('click', revealChoicesNow);
+
+      // Study Mode Controls
+      document.getElementById('quitStudyBtn').addEventListener('click', saveAndQuitStudy);
+      document.getElementById('studyAutoRevealBtn').addEventListener('click', () => {
+        study.autoReveal = !study.autoReveal;
+        if (study.autoReveal && !study.revealed) {
+          revealStudyCard();
+        } else {
+          updateStudyAutoRevealBtn();
+        }
+      });
+      document.getElementById('studyShuffleBtn').addEventListener('click', () => {
+        study.deck = shuffle(study.deck);
+        study.index = 0;
+        renderStudyCard();
+        showToast('カードをシャッフルしました');
+      });
+      document.getElementById('studyRevealBtn').addEventListener('click', revealStudyCard);
+      document.getElementById('studyCanvasWrap').addEventListener('click', () => {
+        if (!study.revealed) revealStudyCard();
+      });
+      document.getElementById('studyKnowBtn').addEventListener('click', studyMarkKnown);
+      document.getElementById('studyAgainBtn').addEventListener('click', studyMarkAgain);
+      document.getElementById('studyPrevBtn').addEventListener('click', () => {
+        if (study.index > 0) {
+          study.index -= 1;
+          renderStudyCard();
+        }
+      });
+      document.getElementById('studyNextBtn').addEventListener('click', () => {
+        if (study.index < study.deck.length - 1) {
+          study.index += 1;
+          renderStudyCard();
+        }
+      });
+
+      // Touch swipe navigation on Study Mode card
+      let touchStartX = 0;
+      let touchStartY = 0;
+      const studyCardEl = document.getElementById('studyStageCard');
+      studyCardEl.addEventListener('touchstart', e => {
+        if (!e.touches || !e.touches.length) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      studyCardEl.addEventListener('touchend', e => {
+        if (!study.active || !e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0 && study.index < study.deck.length - 1) {
+            study.index += 1;
+            renderStudyCard();
+          } else if (dx > 0 && study.index > 0) {
+            study.index -= 1;
+            renderStudyCard();
+          }
+        }
+      }, { passive: true });
+
+      // Quick weak toggle inside game feedback box
+      document.getElementById('fbToggleWeakBtn').addEventListener('click', () => {
+        if (!game.currentItem) return;
+        const st = getItemStat(game.currentItem.id);
+        st.weak = !st.weak;
+        if (st.weak) st.streak = 0;
+        saveProgress();
+        updateFeedbackWeakBtn(game.currentItem);
+        updateHeaderAndHub();
+      });
+
+      document.getElementById('quitGameBtn').addEventListener('click', openPauseModal);
+
+      document.getElementById('dontKnowBtn').addEventListener('click', () => handleAnswer(-1, true));
+
+      document.getElementById('nextQuestionBtn').addEventListener('click', () => {
+        if (game.mode === 'survival' && game.lives <= 0) {
+          finishGame();
+        } else if ((game.mode === 'weak' || game.mode === 'custom') && game.totalAnswered >= game.targetCount) {
+          finishGame();
+        } else {
+          loadNextQuestion();
+        }
+      });
+
+      document.getElementById('replayBtn').addEventListener('click', () => startGame(game.mode));
+      document.getElementById('resultWeakBtn').addEventListener('click', () => {
+        const ids = game.mistakes.map(m => m.id);
+        startGame('weak', ids);
+      });
+      document.getElementById('backToHubBtn').addEventListener('click', () => switchView('hub'));
+
+      // Dex filters
+      document.getElementById('dexSearchInput').addEventListener('input', e => {
+        appState.dexQuery = e.target.value;
+        renderDex();
+      });
+      document.querySelectorAll('.dcat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.dexCat = btn.dataset.dcat;
+          renderDex();
+        });
+      });
+      document.querySelectorAll('.cfam-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.dexFamily = btn.dataset.cfamily;
+          renderDex();
+        });
+      });
+
+      // Dex Modal
+      document.getElementById('closeDexModalBtn').addEventListener('click', closeDexModal);
+      document.getElementById('dexModal').addEventListener('click', e => {
+        if (e.target.id === 'dexModal') closeDexModal();
+      });
+      document.getElementById('dexToggleWeakBtn').addEventListener('click', () => {
+        if (!appState.dexActiveItem) return;
+        const st = getItemStat(appState.dexActiveItem.id);
+        st.weak = !st.weak;
+        saveProgress();
+        updateDexModalWeakBtn();
+        updateHeaderAndHub();
+        renderDex();
+      });
+
+      // Export / Import / Reset
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const text = JSON.stringify(progress, null, 2);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast('学習記録JSONをコピーしました'),
+            () => fallbackCopy(text)
+          );
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('学習記録JSONをコピーしました');
+        } catch (e) {
+          showToast('コピーに失敗しました');
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById('openImportModalBtn').addEventListener('click', () => {
+        document.getElementById('importTextarea').value = '';
+        document.getElementById('importModal').classList.remove('hidden');
+      });
+      document.getElementById('closeImportModalBtn').addEventListener('click', () => document.getElementById('importModal').classList.add('hidden'));
+      document.getElementById('cancelImportBtn').addEventListener('click', () => document.getElementById('importModal').classList.add('hidden'));
+      document.getElementById('confirmImportBtn').addEventListener('click', () => {
+        try {
+          const parsed = JSON.parse(document.getElementById('importTextarea').value);
+          if (!parsed || typeof parsed !== 'object' || !parsed.stats) throw new Error('invalid');
+          progress = {
+            bestRushScore: Number(parsed.bestRushScore) || 0,
+            muted: Boolean(parsed.muted),
+            stats: parsed.stats
+          };
+          saveProgress();
+          document.getElementById('importModal').classList.add('hidden');
+          updateHeaderAndHub();
+          renderStats();
+          showToast('学習記録を復元しました！');
+        } catch (e) {
+          showToast('JSONの形式が正しくありません');
+        }
+      });
+
+      document.getElementById('openResetModalBtn').addEventListener('click', () => {
+        document.getElementById('resetModal').classList.remove('hidden');
+      });
+      document.getElementById('cancelResetBtn').addEventListener('click', () => document.getElementById('resetModal').classList.add('hidden'));
+      document.getElementById('confirmResetBtn').addEventListener('click', () => {
+        progress = { bestRushScore: 0, muted: progress.muted, hideChoices: progress.hideChoices, savedSession: null, stats: {} };
+        saveProgress();
+        document.getElementById('resetModal').classList.add('hidden');
+        updateHeaderAndHub();
+        renderStats();
+        showToast('学習記録をリセットしました');
+      });
+
+      // Keyboard shortcuts for desktop play & study mode
+      window.addEventListener('keydown', e => {
+        if (study.active) {
+          if (e.key === ' ' && !study.revealed) {
+            e.preventDefault();
+            revealStudyCard();
+          } else if (study.revealed && e.key === '1') {
+            studyMarkAgain();
+          } else if (study.revealed && (e.key === '2' || e.key === 'Enter')) {
+            e.preventDefault();
+            studyMarkKnown();
+          } else if (e.key === 'ArrowLeft' && study.index > 0) {
+            study.index -= 1;
+            renderStudyCard();
+          } else if (e.key === 'ArrowRight' && study.index < study.deck.length - 1) {
+            study.index += 1;
+            renderStudyCard();
+          }
+          return;
+        }
+        if (!game.active) return;
+        if (e.key === 'Escape') {
+          if (game.paused) resumeFromPauseModal();
+          else openPauseModal();
+          return;
+        }
+        if (game.paused) return;
+        if (!game.answered && !game.choicesRevealed && e.key === ' ') {
+          e.preventDefault();
+          revealChoicesNow();
+        } else if (!game.answered && game.choicesRevealed && ['1', '2', '3', '4'].includes(e.key)) {
+          handleAnswer(Number(e.key) - 1);
+        } else if (!game.answered && (e.key === '5' || e.key === '?') && game.mode !== 'rush') {
+          handleAnswer(-1, true);
+        } else if (game.answered && (e.key === 'Enter' || e.key === ' ') && game.mode !== 'rush') {
+          e.preventDefault();
+          document.getElementById('nextQuestionBtn').click();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (game.active) labRenderer.resize();
+        if (study.active) studyRenderer.resize();
+        if (appState.dexActiveItem) dexRenderer.resize();
+      });
+
+      window.addEventListener('load', () => {
+        updateHeaderAndHub();
+        switchView('hub');
+      });
+    })();
+  </script>
+</body>
+</html>
